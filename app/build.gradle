@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' version '8.5.0' }
+android {
+  namespace 'br.ponte360'
+  compileSdk 34
+  defaultConfig { applicationId 'br.ponte360'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+}

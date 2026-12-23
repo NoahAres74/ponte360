@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Controle 360</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+body{margin:0;background:#20242b;color:#eef;font:14px system-ui;overflow:hidden}
+header{display:flex;gap:4px;padding:4px;overflow-x:auto;height:44px}
+header button{white-space:nowrap}
+button,select,input{font:inherit;padding:6px 10px;border-radius:6px;border:0;background:#3a414d;color:#fff}
+#pad{position:fixed;inset:44px 0 0;touch-action:none}
+.c{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-weight:700;touch-action:none;border:2px solid #fff5}
+.c.on{filter:brightness(1.6)}
+.c i{position:absolute;width:40%;height:40%;border-radius:50%;background:#fffc;pointer-events:none}
+.edit .c{border:2px dashed #ff0}.c.sel{outline:3px solid #0ff}
+#ed{position:fixed;bottom:0;left:0;right:0;background:#111a;padding:6px;display:none;flex-wrap:wrap;gap:6px;z-index:2}
+</style>
+<header>
+<button id="map">Mapear controle</button><button id="mod">Editar</button>
+<button id="add">+ Botão</button><button id="addS">+ Analógico</button>
+<button id="exp">Exportar</button><button id="imp">Importar</button><button id="rst">Restaurar</button>
+<span id="st">Desconectado</span>
+</header>
+<div id="pad"></div>
+<div id="ed">
+<input id="lb" size="6" placeholder="Nome">
+<input id="mp" size="10" placeholder="A+B">
+<label>Tam. <input id="sz" type="range" min="35" max="220"></label>
+<input id="cr" type="color">
+<label>Opac. <input id="op" type="range" min="20" max="100"></label>
+<label><input id="tb" type="checkbox">Turbo</label>
+<label><input id="tg" type="checkbox">Trava</label>
+<button id="del">Excluir</button>
+<small style="width:100%">Comandos: A B X Y LB RB LT RT BACK START L3 R3 GUIDE UP DOWN LEFT RIGHT (combine com +). Analógico: L ou R.</small>
+</div>
+<script>
+const BITS=['A','B','X','Y','LB','RB','BACK','START','L3','R3','GUIDE','UP','DOWN','LEFT','RIGHT'];
+const $=id=>document.getElementById(id), pad=$('pad');
+const mk=(l,m,x,y,s=60,c='#555f70',t='b')=>({l,m,x,y,s,c,t,o:90,tb:false,tg:false});
+const padrao=()=>[mk('L','L',17,62,130,'#444c5a','s'),mk('R','R',66,75,110,'#444c5a','s'),
+mk('A','A',86,70,60,'#2e9e3f'),mk('B','B',94,55,60,'#c0392b'),mk('X','X',78,55,60,'#2471c8'),mk('Y','Y',86,40,60,'#c99a06'),
+mk('↑','UP',34,62,48),mk('↓','DOWN',34,90,48),mk('←','LEFT',28,76,48),mk('→','RIGHT',40,76,48),
+mk('LT','LT',8,10),mk('LB','LB',20,10),mk('RB','RB',80,10),mk('RT','RT',92,10),
+mk('Back','BACK',40,18,48),mk('Guia','GUIDE',50,18,52),mk('Start','START',60,18,48)];
+let lay, editar=false, sel=null;
+try{lay=JSON.parse(localStorage.getItem('layout360'))}catch{}
+lay=Array.isArray(lay)?lay:padrao();
+const salvar=()=>{try{localStorage.setItem('layout360',JSON.stringify(lay))}catch{}};
+
+function desenhar(){
+  pad.textContent='';
+  for(const c of lay){
+    const e=document.createElement('div');
+    c.el=null;c.p=false;c.v=[0,0];
+    e.className='c'+(c===sel?' sel':'');
+    e.textContent=c.l;
+    Object.assign(e.style,{left:c.x+'%',top:c.y+'%',width:c.s+'px',height:c.s+'px',background:c.c,opacity:c.o/100});
+    let knob;
+    if(c.t==='s'){knob=document.createElement('i');e.append(knob)}
+    let id=null;
+    const mover=ev=>{
+      if(editar){
+        const r=pad.getBoundingClientRect();
+        c.x=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100));
+        c.y=Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100));
+        e.style.left=c.x+'%';e.style.top=c.y+'%';
+      }else if(c.t==='s'){
+        const r=e.getBoundingClientRect();
+        let x=(ev.clientX-r.left)/r.width*2-1, y=(ev.clientY-r.top)/r.height*2-1;
+        const d=Math.max(1,Math.hypot(x,y));x/=d;y/=d;
+        c.v=[x,-y];knob.style.transform=`translate(${x*75}%,${y*75}%)`;
+      }
+    };
+    e.onpointerdown=ev=>{
+      if(id!==null)return;
+      id=ev.pointerId;e.setPointerCapture(id);
+      if(editar){selecionar(c);document.querySelector('.sel')?.classList.remove('sel');e.classList.add('sel');return}
+      c.p=c.tg?!c.p:true;e.classList.toggle('on',c.p);mover(ev);
+    };
+    e.onpointermove=ev=>{if(ev.pointerId===id)mover(ev)};
+    e.onpointerup=e.onpointercancel=ev=>{
+      if(ev.pointerId!==id)return;id=null;
+      if(editar){salvar();return}
+      if(!c.tg){c.p=false;e.classList.remove('on')}
+      if(knob){c.v=[0,0];knob.style.transform=''}
+    };
+    pad.append(e);
+  }
+}
+function selecionar(c){
+  sel=c;$('lb').value=c.l;$('mp').value=c.m;$('sz').value=c.s;$('cr').value=c.c;$('op').value=c.o;$('tb').checked=c.tb;$('tg').checked=c.tg;
+}
+$('ed').oninput=()=>{
+  if(!sel)return;
+  Object.assign(sel,{l:$('lb').value,m:$('mp').value.toUpperCase(),s:+$('sz').value,c:$('cr').value,o:+$('op').value,tb:$('tb').checked,tg:$('tg').checked});
+  salvar();desenhar();
+};
+$('mod').onclick=()=>{editar=!editar;sel=null;pad.classList.toggle('edit',editar);$('ed').style.display=editar?'flex':'none';$('mod').textContent=editar?'Jogar':'Editar';desenhar()};
+const novo=c=>{lay.push(c);if(!editar)$('mod').click();selecionar(c);salvar();desenhar()};
+$('add').onclick=()=>novo(mk('Novo','A',50,45));
+$('addS').onclick=()=>novo(mk('L','L',50,45,120,'#444c5a','s'));
+$('del').onclick=()=>{lay=lay.filter(c=>c!==sel);sel=null;salvar();desenhar()};
+$('rst').onclick=()=>{lay=padrao();sel=null;salvar();desenhar()};
+$('exp').onclick=()=>prompt('Copie o layout',JSON.stringify(lay));
+$('imp').onclick=()=>{const t=prompt('Cole o layout');try{const d=JSON.parse(t);if(Array.isArray(d)){lay=d;sel=null;salvar();desenhar()}}catch{}};
+
+function pacote(){
+  let b=0,lt=0,rt=0,ax={L:[0,0],R:[0,0]};
+  const pulso=Date.now()%100<50;
+  if(!editar)for(const c of lay){
+    if(c.t==='s'){const k=c.m==='R'?'R':'L';if(c.v&&(c.v[0]||c.v[1]))ax[k]=c.v;continue}
+    if(!c.p||(c.tb&&!pulso))continue;
+    for(const n of c.m.split('+').map(s=>s.trim())){
+      if(n==='LT')lt=255;else if(n==='RT')rt=255;else if(BITS.includes(n))b|=1<<BITS.indexOf(n);
+    }
+  }
+  const i8=v=>Math.round(v*127)&255;
+  const f=n=>{const v=F[mapa[n]]||0;return v<.15?0:v};
+  if(!editar){
+    BITS.forEach((n,i)=>{if(f(n)>.5)b|=1<<i});
+    lt=Math.max(lt,Math.round(f('LT')*255));rt=Math.max(rt,Math.round(f('RT')*255));
+    for(const s of ['L','R']){const x=f(s+'X+')-f(s+'X-'),y=f(s+'Y+')-f(s+'Y-');if(x||y)ax[s]=[Math.max(-1,Math.min(1,x)),Math.max(-1,Math.min(1,y))]}
+  }
+  const p=[0xA5,b&255,b>>8,lt,rt,i8(ax.L[0]),i8(ax.L[1]),i8(ax.R[0]),i8(ax.R[1])];
+  p.push(p.slice(1).reduce((a,v)=>a^v,0));
+  return new Uint8Array(p);
+}
+// Controle físico: entrada (tecla ou eixo) -> comando do 360
+const SAIDAS=[...BITS,'LT','RT','LX-','LX+','LY+','LY-','RX-','RX+','RY+','RY-'];
+let F={},alvo=null,mapa={A:'k96',B:'k97',X:'k99',Y:'k100',LB:'k102',RB:'k103',BACK:'k109',START:'k108',L3:'k106',R3:'k107',GUIDE:'k110',
+UP:'a16-',DOWN:'a16+',LEFT:'a15-',RIGHT:'a15+',LT:'a17+',RT:'a18+','LX-':'a0-','LX+':'a0+','LY+':'a1-','LY-':'a1+','RX-':'a11-','RX+':'a11+','RY+':'a14-','RY-':'a14+'};
+try{Object.assign(mapa,JSON.parse(localStorage.getItem('mapa360')))}catch{}
+const tela=document.createElement('div');
+tela.style='position:fixed;inset:44px 0 0;background:#20242b;overflow:auto;padding:8px;display:none;z-index:3';
+document.body.append(tela);
+function listar(){
+  tela.textContent='';
+  for(const n of SAIDAS){
+    const e=document.createElement('button');e.style.margin='3px';
+    e.textContent=n+': '+(alvo===n?'aperte agora…':mapa[n]||'—');
+    e.onclick=()=>{alvo=n;listar()};tela.append(e);
+  }
+}
+$('map').onclick=()=>{const abrir=tela.style.display==='none';tela.style.display=abrir?'block':'none';alvo=null;listar()};
+function tecla(id,v){
+  F[id]=v;
+  if(alvo&&v>.7){mapa[alvo]=id;alvo=null;try{localStorage.setItem('mapa360',JSON.stringify(mapa))}catch{};listar()}
+}
+desenhar();
+(function enviar(){
+  if(window.Android)$('st').textContent=Android.send(Array.from(pacote()).join(','));
+  setTimeout(enviar,12);
+})();
+</script>
+</html>

@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <uses-feature android:name="android.hardware.usb.accessory"/>
+ <application android:label="Controle 360">
+  <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+    android:screenOrientation="sensorLandscape" android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation"
+    android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <intent-filter><action android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED"/></intent-filter>
+   <meta-data android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED" android:resource="@xml/acessorio"/>
+  </activity>
+ </application>
+</manifest>
