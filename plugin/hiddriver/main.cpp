@@ -111,7 +111,12 @@ static usb_open_default_endpoint_func_t UsbdOpenDefaultEndpoint;
 static usb_open_endpoint_func_t UsbdOpenEndpoint;
 static usb_queue_async_transfer_func_t UsbdQueueAsyncTransfer;
 static xam_user_bind_device_callback_func_t XamUserBindDeviceCallback;
-static Detour DAdd, DRem, DSet, DCaps, DRead;
+static Detour DAdd, DRem, DSet, DCaps, DRead, DLook;
+// Eventos para o ponte360.log (o USB nao pode gravar arquivo direto)
+static volatile LONG nEv=0; static DWORD evT[64],evA[64],evB[64];
+static void Anotar(DWORD t,DWORD a,DWORD b){
+    LONG i=InterlockedIncrement(&nEv)-1; i&=63; evA[i]=a; evB[i]=b; evT[i]=t;
+}
 void SendControlRequest(
 	deviceHandle* deviceHandle,
 	UsbControlTrb* controlTrb,
@@ -162,7 +167,11 @@ static char strBuf[64];
 
 static void SendInterruptRequest_();
 static int recebeu(DWORD, int status){
-    if(status || !ligado) return 0;
+    if(!ligado) return 0;
+    static int vezes=0, erros=0;
+    if(vezes<8){ vezes++; Anotar(5,status,*(DWORD*)inBuf); }
+    // nao desiste no primeiro retorno diferente de zero
+    if(status) { if(++erros>50) return 0; } else erros=0;
     BYTE x=0; for(int i=1;i<9;i++) x^=inBuf[i];
     if(inBuf[0]==0xA5 && x==inBuf[9]){
         static const WORD M[15]={0x1000,0x2000,0x4000,0x8000,0x100,0x200,0x20,0x10,0x40,0x80,0x400,1,2,4,8};
@@ -189,9 +198,11 @@ static bool abrir(int dir,UsbTrb* t){
     return e && !NT_ERROR(UsbdOpenEndpoint(dev,2,e->bEndpointAddress,sw(e->wMaxPacketSize)&0x7FF,0,&t->endpoint));
 }
 static int avancar(DWORD, int status){
+    Anotar(2,passo,status);
     if(status) return status;
     if(acessorio){ // depois de SET_CONFIGURATION
-        if(!abrir(1,&ext->interruptTrb) || !abrir(0,&outTrb)) return 0;
+        if(!abrir(1,&ext->interruptTrb) || !abrir(0,&outTrb)){ Anotar(3,0,0); return 0; }
+        Anotar(3,1,0);
         ligado=true; ocupado=false;
         XamUserBindDeviceCallback(BIND,CTX,0,false,&usuario);
         SendInterruptRequest_();
@@ -210,7 +221,7 @@ static int AddHook(deviceHandle* h){
     WORD vid=sw(d->idVendor), pid=sw(d->idProduct);
     visto=((DWORD)vid<<16)|pid;
     bool acc = vid==0x18D1 && (pid==0x2D00||pid==0x2D01);
-    bool celular = vid==0x2717 || vid==0x18D1; // Xiaomi ou Google
+    bool celular = vid==0x2717 || vid==0x18D1 || vid==0x0E8D; // Xiaomi, Google, MediaTek
     if(dev || !(acc||celular) || i->bInterfaceNumber!=0)
         return DAdd.GetOriginal<decltype(&AddHook)>()(h);
     ext=new HidControllerExtension(); memset(ext,0,sizeof(*ext));
@@ -224,12 +235,22 @@ static int AddHook(deviceHandle* h){
 }
 static int RemHook(deviceHandle* h){
     if(h!=dev) return DRem.GetOriginal<decltype(&RemHook)>()(h);
+    Anotar(4,0,0);
     bool estava=ligado; ligado=false; dev=NULL;
-    h->driver->cleanupDone=1; delete h->driver; h->driver=NULL; ext=NULL;
+    h->driver->cleanupDone=1; h->driver=NULL; ext=NULL; // sem delete: o kernel ainda pode usar
     if(estava) XamUserBindDeviceCallback(BIND,CTX,0,true,0);
     return 0;
 }
 
+// O kernel escolhe o driver aqui. ctx+84 = idVendor/idProduct; iface = descritor de interface
+static void* LookHook(BYTE* ctx, BYTE* iface){
+    WORD vid=sw(*(WORD*)(ctx+84)), pid=sw(*(WORD*)(ctx+86));
+    void* r=DLook.GetOriginal<decltype(&LookHook)>()(ctx,iface);
+    Anotar(1,((DWORD)vid<<16)|pid,((DWORD)iface[2]<<24)|((DWORD)iface[5]<<16)|((DWORD)iface[6]<<8)|iface[7]);
+    if(!dev && iface[2]==0 && (vid==0x2717||vid==0x18D1||vid==0x0E8D))
+        return (void*)0x80172274; // driver HID do kernel -> AddHook
+    return r;
+}
 static bool meu(DWORD u){ if((u&0xFF)==0xFF) u=0; return ligado && u==usuario; }
 static DWORD SetHook(DWORD u,DWORD f,XINPUT_VIBRATION* v,BYTE a,BYTE b,BYTE c){
     DWORD r=DSet.GetOriginal<decltype(&SetHook)>()(u,f,v,a,b,c);
@@ -259,11 +280,36 @@ static NTSTATUS ReadHook(DWORD ctx,PDWORD n,PXINPUT_GAMEPAD g,PBOOL u){
     return STATUS_SUCCESS;
 }
 // Mostra o VID:PID de tudo que chega ao gancho (diagnostico)
+static void Registrar(const char* texto){
+    HANDLE f=CreateFileA("P360:\\ponte360.log",GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
+    if(f==INVALID_HANDLE_VALUE) return;
+    DWORD n; SetFilePointer(f,0,NULL,FILE_END);
+    WriteFile(f,texto,(DWORD)strlen(texto),&n,NULL);
+    CloseHandle(f);
+}
 static DWORD WINAPI Avisos(LPVOID){
     static WCHAR msg[64]; DWORD antes=0;
+    Sleep(20000);
+    STRING nome, alvo;
+    RtlInitAnsiString(&nome,"\\System??\\P360:");
+    RtlInitAnsiString(&alvo,"\\Device\\Harddisk0\\Partition1");
+    ObCreateSymbolicLink(&nome,&alvo);
+    Registrar("carregado\r\n");
+    XNotifyQueueUI(XNOTIFYUI_TYPE_GENERIC,XUSER_INDEX_ANY,XNOTIFYUI_PRIORITY_DEFAULT,L"Ponte360 carregado",0);
     for(;;){
         Sleep(1000);
+        static LONG lidos=0;
+        while(lidos<nEv){
+            int i=lidos++&63; char l[80];
+            if(evT[i]==1) sprintf_s(l,"aparelho %04X:%04X interface %u classe %02X/%02X/%02X\r\n",evA[i]>>16,evA[i]&0xFFFF,evB[i]>>24,(evB[i]>>16)&255,(evB[i]>>8)&255,evB[i]&255);
+            else if(evT[i]==2) sprintf_s(l,"aoa passo %u status %08X\r\n",evA[i],evB[i]);
+            else if(evT[i]==3) sprintf_s(l,"endpoints %s\r\n",evA[i]?"ok":"falharam");
+            else if(evT[i]==5) sprintf_s(l,"dados status %08X inicio %08X\r\n",evA[i],evB[i]);
+            else sprintf_s(l,"removido\r\n");
+            Registrar(l);
+        }
         if(visto!=antes){ antes=visto;
+            char linha[48]; sprintf_s(linha,"USB %04X:%04X\r\n",antes>>16,antes&0xFFFF); Registrar(linha);
             swprintf_s(msg,L"Ponte360: USB %04X:%04X",antes>>16,antes&0xFFFF);
             XNotifyQueueUI(XNOTIFYUI_TYPE_GENERIC,XUSER_INDEX_ANY,XNOTIFYUI_PRIORITY_DEFAULT,msg,0);
         }
@@ -286,11 +332,15 @@ BOOL APIENTRY DllMain(HANDLE, DWORD reason, PVOID){
     UsbdGetInterfaceDescriptor=(usb_interface_descriptor_func_t)0x800D8500;
     XamUserBindDeviceCallback=(xam_user_bind_device_callback_func_t)0x816D9060;
     inBuf=(BYTE*)calloc(1,512); outBuf=(BYTE*)calloc(1,512);
+    DLook=Detour((void*)0x800D6278,(void*)LookHook); DLook.Install();
     DAdd=Detour((void*)0x800E4D68,(void*)AddHook); DAdd.Install();
     DRem=Detour((void*)0x800E4D28,(void*)RemHook); DRem.Install();
     DSet=Detour(set,(void*)SetHook); DSet.Install();
     DCaps=Detour(caps,(void*)CapsHook); DCaps.Install();
     DRead=Detour(read,(void*)ReadHook); DRead.Install();
+    // Permite notificacoes sem o JRPC2 (do hiddriver360, creditos a crow)
+    BYTE* aviso=NULL; XexGetProcedureAddress(x,1183,&aviso);
+    if(aviso && *(WORD*)(aviso+48)==0x409A) *(WORD*)(aviso+48)=0x4800;
     HANDLE t=0;
     ExCreateThread(&t,0,0,XapiThreadStartup,Avisos,NULL,(EX_CREATE_FLAG_SUSPENDED|EX_CREATE_FLAG_SYSTEM|0x18000424));
     XSetThreadProcessor(t,4); ResumeThread(t);
