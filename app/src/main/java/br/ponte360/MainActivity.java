@@ -14,35 +14,54 @@ public class MainActivity extends Activity {
     web.setWebChromeClient(new WebChromeClient());
     web.addJavascriptInterface(this,"Android");
     setContentView(web);
+    registerReceiver(saiu,new IntentFilter(UsbManager.ACTION_USB_ACCESSORY_DETACHED));
     web.loadUrl("file:///android_asset/index.html");
   }
+  // A tela so deixa o ultimo pacote; outra thread escreve no USB
+  final java.util.concurrent.atomic.AtomicReference<byte[]> pendente=new java.util.concurrent.atomic.AtomicReference<>();
+  volatile long escrevendo=0;
   @JavascriptInterface public synchronized String send(String csv){
     try{
       if(out==null){
         UsbManager m=(UsbManager)getSystemService(USB_SERVICE);
         UsbAccessory[] l=m.getAccessoryList();
-        if(l==null) return "Aguardando Xbox";
+        if(l==null){pediu=false;return "Aguardando Xbox";}
         if(!m.hasPermission(l[0])){
           if(!pediu){pediu=true;m.requestPermission(l[0],PendingIntent.getBroadcast(this,0,
             new Intent("br.ponte360.USB").setPackage(getPackageName()),PendingIntent.FLAG_IMMUTABLE));}
           return "Autorize o USB";
         }
         fd=m.openAccessory(l[0]);
-        out=new FileOutputStream(fd.getFileDescriptor());
+        if(fd==null)return "Falha ao abrir";
+        final FileOutputStream o=new FileOutputStream(fd.getFileDescriptor());
         final FileInputStream in=new FileInputStream(fd.getFileDescriptor());
+        out=o;escrevendo=0;
         new Thread(()->{byte[] r=new byte[16384];
           try{int n;while((n=in.read(r))>=0)if(n>=3&&r[0]==0x5A)vibrar(Math.max(r[1]&255,r[2]&255));}catch(IOException e){}
           vibrar(0);}).start();
+        new Thread(()->{
+          try{while(out==o){
+            byte[] p=pendente.getAndSet(null);
+            if(p==null){Thread.sleep(4);continue;}
+            escrevendo=SystemClock.uptimeMillis();o.write(p);escrevendo=0;
+          }}catch(Exception e){fechar(o);}
+        }).start();
       }
       String[] s=csv.split(",");byte[] p=new byte[s.length];
       for(int i=0;i<s.length;i++)p[i]=(byte)Integer.parseInt(s[i]);
-      out.write(p);
-      return "Conectado";
-    }catch(Exception e){
-      try{fd.close();}catch(Exception x){}
-      out=null;pediu=false;return "Desconectado";
-    }
+      pendente.set(p);
+      long t=escrevendo;
+      return t!=0&&SystemClock.uptimeMillis()-t>1000?"Xbox nao esta lendo":"Conectado";
+    }catch(Exception e){fechar(out);return "Desconectado";}
   }
+  synchronized void fechar(FileOutputStream qual){
+    if(qual!=out)return;
+    out=null;pediu=false;escrevendo=0;
+    try{fd.close();}catch(Exception e){}
+  }
+  final BroadcastReceiver saiu=new BroadcastReceiver(){
+    public void onReceive(Context c,Intent i){fechar(out);}
+  };
   void vibrar(int forca){
     Vibrator v=(Vibrator)getSystemService(VIBRATOR_SERVICE);
     InputDevice d=controleFisico;
