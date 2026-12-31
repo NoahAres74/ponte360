@@ -14,5 +14,25 @@ Usa um celular Android como controle no Xbox 360 RGH, via cabo USB.
 - Testado no Redmi 12; o Redmi 13C reiniciou uma vez nos testes.
 - Use por sua conta e risco.
 
+## Compatibilidades
+- Oppo, Realme
+- Xiaomi, Redmi, Poco
+- MediaTek
+- Qualcomm (Snapdragon)
+- Google
+- OnePlus
+- Vivo
+- Samsung
+- Motorola
+- Huawei, Honor
+- Sony
+- LG
+- Asus
+- Lenovo
+- ZTE
+- TCL, Alcatel
+- Nokia
+- (testado apenas com Redmi 12 4G)
+
 ## Créditos
 Plugin derivado de hiddriver360, de EinTim23 (GPLv3).
