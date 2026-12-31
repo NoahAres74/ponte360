@@ -73,6 +73,24 @@ public class MainActivity extends Activity {
     if(forca==0)v.cancel();
     else v.vibrate(VibrationEffect.createOneShot(2000,forca));
   }
+  public void onWindowFocusChanged(boolean f){
+    super.onWindowFocusChanged(f);
+    if(f)getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_FULLSCREEN);
+  }
+  InputDevice fisico(){
+    for(int id:InputDevice.getDeviceIds()){InputDevice d=InputDevice.getDevice(id);
+      if(d!=null&&!d.isVirtual()&&controle(d.getSources()))return d;}
+    return null;
+  }
+  @JavascriptInterface public String controles(){InputDevice d=fisico();return d==null?"nenhum":d.getName();}
+  @JavascriptInterface public String testarVibracao(boolean noControle,int forca){
+    Vibrator v;
+    if(noControle){InputDevice d=fisico();if(d==null)return "Nenhum controle conectado";v=d.getVibrator();}
+    else v=(Vibrator)getSystemService(VIBRATOR_SERVICE);
+    if(!v.hasVibrator())return "O Android não tem acesso à vibração deste aparelho";
+    v.vibrate(VibrationEffect.createOneShot(600,forca));
+    return "Vibrando…";
+  }
   void js(String s){web.evaluateJavascript(s,null);}
   static boolean controle(int s){
     return (s&InputDevice.SOURCE_GAMEPAD)==InputDevice.SOURCE_GAMEPAD||(s&InputDevice.SOURCE_JOYSTICK)==InputDevice.SOURCE_JOYSTICK;
