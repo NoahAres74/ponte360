@@ -46,7 +46,7 @@ mk('Back','BACK',40,18,40),mk('Guia','GUIDE',50,18,54,'#22a052'),mk('Start','STA
 const PAD0={A:'k96',B:'k97',X:'k99',Y:'k100',LB:'k102',RB:'k103',BACK:'k109',START:'k108',L3:'k106',R3:'k107',GUIDE:'k110',UP:'a16-',DOWN:'a16+',LEFT:'a15-',RIGHT:'a15+',LT:'k104',RT:'k105','LX-':'a0-','LX+':'a0+','LY+':'a1-','LY-':'a1+','RX-':'a11-','RX+':'a11+','RY+':'a14-','RY-':'a14+'};
 let lay=ler('layout360',null);if(!Array.isArray(lay))lay=padrao();
 let mapa={...PAD0,...ler('mapa360',{})},cfg=ler('cfg360',{zm:15,sen:100});
-let tela='jogo',sel=null,F={},alvo=null,fila=[],solto=true,tempo,ultimo='—';
+let tela='jogo',sel=null,F={},alvo=null,fila=[],solto=true,tempo,ultimo='—',visto={};
 const salvar=()=>gravar('layout360',lay);
 const PILL=['LT','LB','RB','RT','BACK','START'];
 function desenhar(){
@@ -94,7 +94,10 @@ function estado(toque,fisico){
   if(fisico){
     const f=n=>F[mapa[n]]||0;
     BITS.forEach(n=>{if(f(n)>.5)liga(n)});
-    lt=Math.max(lt,Math.round(f('LT')*255));rt=Math.max(rt,Math.round(f('RT')*255));
+    // gatilho no padrão L2/R2: usa o eixo de pressão, se o controle tiver um
+    const gat=(n,k,l)=>{if(mapa[n]!==k)return f(n);const a=l.find(x=>visto[x]&&!Object.values(mapa).includes(x));return F[a||k]||0};
+    lt=Math.max(lt,Math.round(gat('LT','k104',['a17+','a23+','a12+'])*255));
+    rt=Math.max(rt,Math.round(gat('RT','k105',['a18+','a22+','a13+'])*255));
     for(const s of ['L','R']){let x=f(s+'X+')-f(s+'X-'),y=f(s+'Y+')-f(s+'Y-');
       const m=Math.hypot(x,y),z=cfg.zm/100;if(m<=z)continue;
       const k=Math.min(1,(m-z)/(1-z)*cfg.sen/100)/m;ax[s]=[x*k,y*k]}
@@ -137,7 +140,7 @@ $('map').onclick=e=>{
 $('map').oncontextmenu=e=>{e.preventDefault();const n=e.target.closest('[data-n]')?.dataset.n;if(n){mapa[n]='';gravar('mapa360',mapa);listar()}};
 $('map').onchange=e=>{const k=e.target.dataset.c;if(k){cfg[k]=+e.target.value;gravar('cfg360',cfg);listar()}};
 function tecla(id,v){
-  F[id]=v;if(v>.6)ultimo=nome(id)+' ('+id+')';
+  F[id]=v;if(v>.02)visto[id]=1;if(v>.6)ultimo=nome(id)+' ('+id+')';
   if(!alvo)return;
   if(!solto){solto=Object.values(F).every(x=>x<.3);return}
   if(v>.6){mapa[alvo]=id;gravar('mapa360',mapa);esperar(fila.shift()||null)}
@@ -156,7 +159,8 @@ setInterval(()=>{
   BITS.forEach((n,i)=>$('t'+n).classList.toggle('on',!!(s.b&1<<i)));
   for(const k of ['L','R']){$('s'+k).style.left=50+s.ax[k][0]*50+'%';$('s'+k).style.top=50-s.ax[k][1]*50+'%'}
   $('pL').value=s.lt;$('pR').value=s.rt;
-  $('info').textContent='Controle: '+(window.Android?Android.controles():'—')+' · Última entrada: '+ultimo;
+  $('pL').title=s.lt;
+  $('info').textContent='Controle: '+(window.Android?Android.controles():'—')+' · Última entrada: '+ultimo+' · LT '+s.lt+' · RT '+s.rt;
 },60);
 function abrir(t){
   tela=t;sel=null;fila=[];alvo=null;clearTimeout(tempo);
