@@ -1,155 +1,175 @@
-<!doctype html>
-<html lang="pt-BR"><meta charset="utf-8">
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Controle 360</title>
 <style>
+:root{--bg:#0d1117;--c:#171d27;--l:#2a3342;--t:#e8edf5;--a:#3ddc84}
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none}
-body{margin:0;background:#20242b;color:#eef;font:14px system-ui;overflow:hidden}
-header{display:flex;gap:4px;padding:4px;overflow-x:auto;height:44px}
-header button{white-space:nowrap}
-button,select,input{font:inherit;padding:6px 10px;border-radius:6px;border:0;background:#3a414d;color:#fff}
-#pad{position:fixed;inset:44px 0 0;touch-action:none}
-.c{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font-weight:700;touch-action:none;border:2px solid #fff5}
-.c.on{filter:brightness(1.6)}
-.c i{position:absolute;width:40%;height:40%;border-radius:50%;background:#fffc;pointer-events:none}
-.edit .c{border:2px dashed #ff0}.c.sel{outline:3px solid #0ff}
-#ed{position:fixed;bottom:0;left:0;right:0;background:#111a;padding:6px;display:none;flex-wrap:wrap;gap:6px;z-index:2}
+body{margin:0;background:radial-gradient(circle at 50% 0,#1b2433,var(--bg) 70%);height:100vh;color:var(--t);font:13px system-ui;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;background:#0008}
+header b span{color:var(--a)}nav{display:flex;gap:4px;margin:auto;background:var(--c);padding:3px;border-radius:20px}
+button{font:inherit;color:var(--t);background:var(--l);border:0;border-radius:10px;padding:7px 12px}
+nav button{background:none;border-radius:16px;padding:6px 14px}nav .at{background:var(--a);color:#06210f;font-weight:700}
+#st{padding:5px 10px;border-radius:12px;background:var(--l)}#st.ok{background:#14532d}
+#pad,.tela{position:fixed;inset:44px 0 0}#pad{touch-action:none}
+.tela{display:none;overflow:auto;padding:8px;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.card{background:var(--c);border:1px solid var(--l);border-radius:14px;padding:8px;text-align:center}
+.card h4{margin:0 0 6px;color:#8b98ad;font-weight:600}
+.cruz{display:grid;grid-template-areas:". u ." "l . r" ". d .";grid-template-columns:repeat(3,1fr);gap:4px}
+.bd{display:block;width:100%;margin:3px 0;padding:5px}.bd small{display:block;color:var(--a)}.bd.esp{outline:2px solid var(--a)}
+.c{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:99px;font-weight:700;border:2px solid #ffffff30;box-shadow:0 6px 16px #0007,inset 0 2px 8px #ffffff30;touch-action:none}
+.c.on{filter:brightness(1.7);box-shadow:0 0 18px #fff8}
+.c i{position:absolute;width:46%;height:46%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa6ba);pointer-events:none}
+.edit .c{border:2px dashed #ffd54a}.c.sel{outline:3px solid var(--a)}
+#ed{position:fixed;bottom:0;left:0;right:0;display:none;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#171d27ee;z-index:2}
+input,#ed input{background:var(--l);color:var(--t);border:0;border-radius:8px;padding:5px;accent-color:var(--a)}
+.chip{display:inline-block;min-width:44px;margin:3px;padding:6px;border-radius:9px;background:var(--l)}.chip.on{background:var(--a);color:#000}
+.st{position:relative;width:110px;height:110px;margin:auto;border-radius:50%;border:2px solid var(--l)}
+.st i{position:absolute;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--a)}
+progress{width:100%;accent-color:var(--a)}
 </style>
-<header>
-<button id="map">Mapear controle</button><button id="mod">Editar</button>
-<button id="add">+ Botão</button><button id="addS">+ Analógico</button>
-<button id="exp">Exportar</button><button id="imp">Importar</button><button id="rst">Restaurar</button>
-<span id="st">Desconectado</span>
-</header>
-<div id="pad"></div>
-<div id="ed">
-<input id="lb" size="6" placeholder="Nome">
-<input id="mp" size="10" placeholder="A+B">
-<label>Tam. <input id="sz" type="range" min="35" max="220"></label>
-<input id="cr" type="color">
-<label>Opac. <input id="op" type="range" min="20" max="100"></label>
-<label><input id="tb" type="checkbox">Turbo</label>
-<label><input id="tg" type="checkbox">Trava</label>
-<button id="del">Excluir</button>
-<small style="width:100%">Comandos: A B X Y LB RB LT RT BACK START L3 R3 GUIDE UP DOWN LEFT RIGHT (combine com +). Analógico: L ou R.</small>
-</div>
+<header><b>Controle<span>360</span></b><nav><button data-t="jogo">Jogar</button><button data-t="editar">Editar</button><button data-t="mapear">Mapear</button><button data-t="testar">Testar</button></nav><span id="st">Desconectado</span></header>
+<div id="pad"></div><div id="map" class="tela"></div><div id="test" class="tela"></div>
+<div id="ed"><input id="lb" size="5" placeholder="Nome"><input id="mp" size="7" placeholder="A+B">Tam.<input id="sz" type="range" min="35" max="220"><input id="cr" type="color">Opac.<input id="op" type="range" min="20" max="100">
+<label><input id="tb" type="checkbox">Turbo</label><label><input id="tg" type="checkbox">Trava</label>
+<button id="add">+ Botão</button><button id="addS">+ Analógico</button><button id="del">Excluir</button><button id="exp">Exportar</button><button id="imp">Importar</button><button id="rst">Restaurar</button></div>
 <script>
 const BITS=['A','B','X','Y','LB','RB','BACK','START','L3','R3','GUIDE','UP','DOWN','LEFT','RIGHT'];
-const $=id=>document.getElementById(id), pad=$('pad');
-const mk=(l,m,x,y,s=60,c='#555f70',t='b')=>({l,m,x,y,s,c,t,o:90,tb:false,tg:false});
-const padrao=()=>[mk('L','L',17,62,130,'#444c5a','s'),mk('R','R',66,75,110,'#444c5a','s'),
-mk('A','A',86,70,60,'#2e9e3f'),mk('B','B',94,55,60,'#c0392b'),mk('X','X',78,55,60,'#2471c8'),mk('Y','Y',86,40,60,'#c99a06'),
-mk('↑','UP',34,62,48),mk('↓','DOWN',34,90,48),mk('←','LEFT',28,76,48),mk('→','RIGHT',40,76,48),
-mk('LT','LT',8,10),mk('LB','LB',20,10),mk('RB','RB',80,10),mk('RT','RT',92,10),
-mk('Back','BACK',40,18,48),mk('Guia','GUIDE',50,18,52),mk('Start','START',60,18,48)];
-let lay, editar=false, sel=null;
-try{lay=JSON.parse(localStorage.getItem('layout360'))}catch{}
-lay=Array.isArray(lay)?lay:padrao();
-const salvar=()=>{try{localStorage.setItem('layout360',JSON.stringify(lay))}catch{}};
-
+const $=id=>document.getElementById(id),pad=$('pad');
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const mk=(l,m,x,y,s=62,c='#3a4557',t='b')=>({l,m,x,y,s,c,t,o:92,tb:false,tg:false});
+const padrao=()=>[mk('L','L',17,58,136,'#252e3d','s'),mk('R','R',65,74,118,'#252e3d','s'),
+mk('A','A',84,72,62,'#22a052'),mk('B','B',92,56,62,'#d64545'),mk('X','X',76,56,62,'#2f7de1'),mk('Y','Y',84,40,62,'#d9a514'),
+mk('▲','UP',34,62,48),mk('▼','DOWN',34,90,48),mk('◀','LEFT',28,76,48),mk('▶','RIGHT',40,76,48),
+mk('LT','LT',8,12,48),mk('LB','LB',21,12,48),mk('RB','RB',79,12,48),mk('RT','RT',92,12,48),
+mk('Back','BACK',40,18,40),mk('Guia','GUIDE',50,18,54,'#22a052'),mk('Start','START',60,18,40)];
+// mapeamento: já vem com o do seu controle PS4
+const PAD0={A:'k96',B:'k97',X:'k99',Y:'k100',LB:'k102',RB:'k103',BACK:'k109',START:'k108',L3:'k106',R3:'k107',GUIDE:'k110',UP:'a16-',DOWN:'a16+',LEFT:'a15-',RIGHT:'a15+',LT:'k104',RT:'k105','LX-':'a0-','LX+':'a0+','LY+':'a1-','LY-':'a1+','RX-':'a11-','RX+':'a11+','RY+':'a14-','RY-':'a14+'};
+let lay=ler('layout360',null);if(!Array.isArray(lay))lay=padrao();
+let mapa={...PAD0,...ler('mapa360',{})},cfg=ler('cfg360',{zm:15,sen:100});
+let tela='jogo',sel=null,F={},alvo=null,fila=[],solto=true,tempo,ultimo='—';
+const salvar=()=>gravar('layout360',lay);
+const PILL=['LT','LB','RB','RT','BACK','START'];
 function desenhar(){
   pad.textContent='';
   for(const c of lay){
-    const e=document.createElement('div');
-    c.el=null;c.p=false;c.v=[0,0];
-    e.className='c'+(c===sel?' sel':'');
-    e.textContent=c.l;
-    Object.assign(e.style,{left:c.x+'%',top:c.y+'%',width:c.s+'px',height:c.s+'px',background:c.c,opacity:c.o/100});
-    let knob;
-    if(c.t==='s'){knob=document.createElement('i');e.append(knob)}
-    let id=null;
+    const e=document.createElement('div');c.p=false;c.v=[0,0];
+    e.className='c'+(c===sel?' sel':'');e.textContent=c.t==='s'?'':c.l;
+    Object.assign(e.style,{left:c.x+'%',top:c.y+'%',width:c.s*(PILL.includes(c.m)?1.6:1)+'px',height:c.s+'px',background:c.c,opacity:c.o/100});
+    let kn,id=null;if(c.t==='s'){kn=document.createElement('i');e.append(kn)}
     const mover=ev=>{
-      if(editar){
-        const r=pad.getBoundingClientRect();
-        c.x=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100));
-        c.y=Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100));
+      if(tela==='editar'){const r=pad.getBoundingClientRect();
+        c.x=Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100));c.y=Math.max(0,Math.min(100,(ev.clientY-r.top)/r.height*100));
         e.style.left=c.x+'%';e.style.top=c.y+'%';
-      }else if(c.t==='s'){
-        const r=e.getBoundingClientRect();
-        let x=(ev.clientX-r.left)/r.width*2-1, y=(ev.clientY-r.top)/r.height*2-1;
-        const d=Math.max(1,Math.hypot(x,y));x/=d;y/=d;
-        c.v=[x,-y];knob.style.transform=`translate(${x*75}%,${y*75}%)`;
-      }
+      }else if(kn){const r=e.getBoundingClientRect();let x=(ev.clientX-r.left)/r.width*2-1,y=(ev.clientY-r.top)/r.height*2-1;
+        const d=Math.max(1,Math.hypot(x,y));x/=d;y/=d;c.v=[x,-y];kn.style.transform=`translate(${x*65}%,${y*65}%)`}
     };
-    e.onpointerdown=ev=>{
-      if(id!==null)return;
-      id=ev.pointerId;e.setPointerCapture(id);
-      if(editar){selecionar(c);document.querySelector('.sel')?.classList.remove('sel');e.classList.add('sel');return}
-      c.p=c.tg?!c.p:true;e.classList.toggle('on',c.p);mover(ev);
-    };
+    e.onpointerdown=ev=>{if(id!==null)return;id=ev.pointerId;e.setPointerCapture(id);
+      if(tela==='editar'){selecionar(c);document.querySelector('.c.sel')?.classList.remove('sel');e.classList.add('sel');return}
+      c.p=c.tg?!c.p:true;e.classList.toggle('on',c.p);mover(ev)};
     e.onpointermove=ev=>{if(ev.pointerId===id)mover(ev)};
-    e.onpointerup=e.onpointercancel=ev=>{
-      if(ev.pointerId!==id)return;id=null;
-      if(editar){salvar();return}
-      if(!c.tg){c.p=false;e.classList.remove('on')}
-      if(knob){c.v=[0,0];knob.style.transform=''}
-    };
+    e.onpointerup=e.onpointercancel=ev=>{if(ev.pointerId!==id)return;id=null;
+      if(tela==='editar'){salvar();return}
+      if(!c.tg){c.p=false;e.classList.remove('on')}if(kn){c.v=[0,0];kn.style.transform=''}};
     pad.append(e);
   }
 }
-function selecionar(c){
-  sel=c;$('lb').value=c.l;$('mp').value=c.m;$('sz').value=c.s;$('cr').value=c.c;$('op').value=c.o;$('tb').checked=c.tb;$('tg').checked=c.tg;
-}
-$('ed').oninput=()=>{
-  if(!sel)return;
-  Object.assign(sel,{l:$('lb').value,m:$('mp').value.toUpperCase(),s:+$('sz').value,c:$('cr').value,o:+$('op').value,tb:$('tb').checked,tg:$('tg').checked});
-  salvar();desenhar();
-};
-$('mod').onclick=()=>{editar=!editar;sel=null;pad.classList.toggle('edit',editar);$('ed').style.display=editar?'flex':'none';$('mod').textContent=editar?'Jogar':'Editar';desenhar()};
-const novo=c=>{lay.push(c);if(!editar)$('mod').click();selecionar(c);salvar();desenhar()};
+function selecionar(c){sel=c;$('lb').value=c.l;$('mp').value=c.m;$('sz').value=c.s;$('cr').value=c.c;$('op').value=c.o;$('tb').checked=c.tb;$('tg').checked=c.tg}
+$('ed').oninput=()=>{if(!sel)return;Object.assign(sel,{l:$('lb').value,m:$('mp').value.toUpperCase(),s:+$('sz').value,c:$('cr').value,o:+$('op').value,tb:$('tb').checked,tg:$('tg').checked});salvar();desenhar()};
+const novo=c=>{lay.push(c);selecionar(c);salvar();desenhar()};
 $('add').onclick=()=>novo(mk('Novo','A',50,45));
-$('addS').onclick=()=>novo(mk('L','L',50,45,120,'#444c5a','s'));
+$('addS').onclick=()=>novo(mk('L','L',50,45,120,'#252e3d','s'));
 $('del').onclick=()=>{lay=lay.filter(c=>c!==sel);sel=null;salvar();desenhar()};
-$('rst').onclick=()=>{lay=padrao();sel=null;salvar();desenhar()};
+$('rst').onclick=()=>{if(confirm('Restaurar o layout padrão?')){lay=padrao();sel=null;salvar();desenhar()}};
 $('exp').onclick=()=>prompt('Copie o layout',JSON.stringify(lay));
-$('imp').onclick=()=>{const t=prompt('Cole o layout');try{const d=JSON.parse(t);if(Array.isArray(d)){lay=d;sel=null;salvar();desenhar()}}catch{}};
+$('imp').onclick=()=>{try{const d=JSON.parse(prompt('Cole o layout'));if(Array.isArray(d)){lay=d;sel=null;salvar();desenhar()}}catch{}};
 
-function pacote(){
+// ---- estado do controle ----
+function estado(toque,fisico){
   let b=0,lt=0,rt=0,ax={L:[0,0],R:[0,0]};
-  const pulso=Date.now()%100<50;
-  if(!editar)for(const c of lay){
-    if(c.t==='s'){const k=c.m==='R'?'R':'L';if(c.v&&(c.v[0]||c.v[1]))ax[k]=c.v;continue}
-    if(!c.p||(c.tb&&!pulso))continue;
-    for(const n of c.m.split('+').map(s=>s.trim())){
-      if(n==='LT')lt=255;else if(n==='RT')rt=255;else if(BITS.includes(n))b|=1<<BITS.indexOf(n);
-    }
+  const pulso=Date.now()%100<50,liga=n=>{if(n==='LT')lt=255;else if(n==='RT')rt=255;else if(BITS.includes(n))b|=1<<BITS.indexOf(n)};
+  if(toque)for(const c of lay){
+    if(c.t==='s'){if(c.v&&(c.v[0]||c.v[1]))ax[c.m==='R'?'R':'L']=c.v}
+    else if(c.p&&(!c.tb||pulso))c.m.split('+').forEach(n=>liga(n.trim()));
   }
-  const i8=v=>Math.round(v*127)&255;
-  const f=n=>{const v=F[mapa[n]]||0;return v<.15?0:v};
-  if(!editar){
-    BITS.forEach((n,i)=>{if(f(n)>.5)b|=1<<i});
+  if(fisico){
+    const f=n=>F[mapa[n]]||0;
+    BITS.forEach(n=>{if(f(n)>.5)liga(n)});
     lt=Math.max(lt,Math.round(f('LT')*255));rt=Math.max(rt,Math.round(f('RT')*255));
-    for(const s of ['L','R']){const x=f(s+'X+')-f(s+'X-'),y=f(s+'Y+')-f(s+'Y-');if(x||y)ax[s]=[Math.max(-1,Math.min(1,x)),Math.max(-1,Math.min(1,y))]}
+    for(const s of ['L','R']){let x=f(s+'X+')-f(s+'X-'),y=f(s+'Y+')-f(s+'Y-');
+      const m=Math.hypot(x,y),z=cfg.zm/100;if(m<=z)continue;
+      const k=Math.min(1,(m-z)/(1-z)*cfg.sen/100)/m;ax[s]=[x*k,y*k]}
   }
+  return{b,lt,rt,ax};
+}
+function pacote(){
+  const{b,lt,rt,ax}=estado(tela==='jogo',tela==='jogo');
+  const i8=v=>Math.round(v*127)&255;
   const p=[0xA5,b&255,b>>8,lt,rt,i8(ax.L[0]),i8(ax.L[1]),i8(ax.R[0]),i8(ax.R[1])];
-  p.push(p.slice(1).reduce((a,v)=>a^v,0));
-  return new Uint8Array(p);
+  p.push(p.slice(1).reduce((a,v)=>a^v,0));return p;
 }
-// Controle físico: entrada (tecla ou eixo) -> comando do 360
-const SAIDAS=[...BITS,'LT','RT','LX-','LX+','LY+','LY-','RX-','RX+','RY+','RY-'];
-let F={},alvo=null,mapa={A:'k96',B:'k97',X:'k99',Y:'k100',LB:'k102',RB:'k103',BACK:'k109',START:'k108',L3:'k106',R3:'k107',GUIDE:'k110',
-UP:'a16-',DOWN:'a16+',LEFT:'a15-',RIGHT:'a15+',LT:'a17+',RT:'a18+','LX-':'a0-','LX+':'a0+','LY+':'a1-','LY-':'a1+','RX-':'a11-','RX+':'a11+','RY+':'a14-','RY-':'a14+'};
-try{Object.assign(mapa,JSON.parse(localStorage.getItem('mapa360')))}catch{}
-const tela=document.createElement('div');
-tela.style='position:fixed;inset:44px 0 0;background:#20242b;overflow:auto;padding:8px;display:none;z-index:3';
-document.body.append(tela);
+// ---- mapeamento ----
+const NOMES={k96:'A / ✕',k97:'B / ○',k99:'X / □',k100:'Y / △',k102:'L1',k103:'R1',k104:'L2',k105:'R2',k106:'L3',k107:'R3',k108:'Start',k109:'Select',k110:'Modo / PS'};
+const nome=i=>!i?'não definido':NOMES[i]||(i[0]==='a'?'Eixo '+i.slice(1):'Botão '+i.slice(1));
+const ROT={UP:'Cima',DOWN:'Baixo',LEFT:'Esquerda',RIGHT:'Direita','LY+':'Cima','LY-':'Baixo','LX-':'Esquerda','LX+':'Direita','RY+':'Cima','RY-':'Baixo','RX-':'Esquerda','RX+':'Direita',GUIDE:'Guia',BACK:'Back',START:'Start'};
+const bt=(n,a='')=>`<button class="bd${alvo===n?' esp':''}" data-n="${n}" style="grid-area:${a}">${ROT[n]||n}<small>${alvo===n?'aperte agora…':nome(mapa[n])}</small></button>`;
+const card=(t,h,cl='')=>`<div class="card"><h4>${t}</h4><div class="${cl}">${h}</div></div>`;
+const cruz=l=>l.map((n,i)=>bt(n,'udlr'[i])).join('');
 function listar(){
-  tela.textContent='';
-  for(const n of SAIDAS){
-    const e=document.createElement('button');e.style.margin='3px';
-    e.textContent=n+': '+(alvo===n?'aperte agora…':mapa[n]||'—');
-    e.onclick=()=>{alvo=n;listar()};tela.append(e);
-  }
+  $('map').innerHTML=card('Ombro esquerdo',bt('LT')+bt('LB'))+card('Sistema',bt('BACK')+bt('GUIDE')+bt('START'))+card('Ombro direito',bt('RT')+bt('RB'))
+  +card('Direcional',cruz(['UP','DOWN','LEFT','RIGHT']),'cruz')
+  +card('Ajustes',`<button id="auto">Mapear tudo</button> <button id="pdr">Padrão</button> <button id="lim">Limpar</button><p>Zona morta ${cfg.zm}%<br><input type="range" data-c="zm" max="50" value="${cfg.zm}"><br>Sensibilidade ${cfg.sen}%<br><input type="range" data-c="sen" min="50" max="180" value="${cfg.sen}"></p><small>Segure um campo para apagar</small>`)
+  +card('Botões',cruz(['Y','A','X','B']),'cruz')
+  +card('Analógico esquerdo',cruz(['LY+','LY-','LX-','LX+']),'cruz')+card('Cliques',bt('L3')+bt('R3'))+card('Analógico direito',cruz(['RY+','RY-','RX-','RX+']),'cruz');
 }
-$('map').onclick=()=>{const abrir=tela.style.display==='none';tela.style.display=abrir?'block':'none';alvo=null;listar()};
+function esperar(n){
+  alvo=n;clearTimeout(tempo);
+  solto=Object.values(F).every(v=>v<.3);
+  if(n)tempo=setTimeout(()=>{fila=[];esperar(null)},6000);
+  listar();
+}
+$('map').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.n){fila=[];esperar(b.dataset.n)}
+  else if(b.id==='auto'){fila=Object.keys(PAD0);esperar(fila.shift())}
+  else{if(!confirm(b.id==='pdr'?'Voltar ao mapeamento padrão?':'Apagar todo o mapeamento?'))return;
+    mapa=b.id==='pdr'?{...PAD0}:Object.fromEntries(Object.keys(PAD0).map(k=>[k,'']));gravar('mapa360',mapa);listar()}
+};
+$('map').oncontextmenu=e=>{e.preventDefault();const n=e.target.closest('[data-n]')?.dataset.n;if(n){mapa[n]='';gravar('mapa360',mapa);listar()}};
+$('map').onchange=e=>{const k=e.target.dataset.c;if(k){cfg[k]=+e.target.value;gravar('cfg360',cfg);listar()}};
 function tecla(id,v){
-  F[id]=v;
-  if(alvo&&v>.7){mapa[alvo]=id;alvo=null;try{localStorage.setItem('mapa360',JSON.stringify(mapa))}catch{};listar()}
+  F[id]=v;if(v>.6)ultimo=nome(id)+' ('+id+')';
+  if(!alvo)return;
+  if(!solto){solto=Object.values(F).every(x=>x<.3);return}
+  if(v>.6){mapa[alvo]=id;gravar('mapa360',mapa);esperar(fila.shift()||null)}
 }
-desenhar();
+// ---- teste ----
+$('test').innerHTML=card('Analógico esquerdo','<div class="st"><i id="sL"></i></div>LT<progress id="pL" max="255"></progress>')
++card('Botões',BITS.map(n=>`<span class="chip" id="t${n}">${n}</span>`).join('')+'<p id="info"></p>')
++card('Analógico direito','<div class="st"><i id="sR"></i></div>RT<progress id="pR" max="255"></progress>')
++card('Vibração do controle','<button data-v="1,80">Fraca</button> <button data-v="1,255">Forte</button>')
++card('Vibração do celular','<button data-v="0,80">Fraca</button> <button data-v="0,255">Forte</button>')
++card('Resultado','<span id="vr">Toque em um botão de vibração</span>');
+$('test').onclick=e=>{const v=e.target.dataset.v;if(!v||!window.Android)return;const[c,f]=v.split(',');$('vr').textContent=Android.testarVibracao(c==='1',+f)};
+setInterval(()=>{
+  if(tela!=='testar')return;
+  const s=estado(false,true);
+  BITS.forEach((n,i)=>$('t'+n).classList.toggle('on',!!(s.b&1<<i)));
+  for(const k of ['L','R']){$('s'+k).style.left=50+s.ax[k][0]*50+'%';$('s'+k).style.top=50-s.ax[k][1]*50+'%'}
+  $('pL').value=s.lt;$('pR').value=s.rt;
+  $('info').textContent='Controle: '+(window.Android?Android.controles():'—')+' · Última entrada: '+ultimo;
+},60);
+function abrir(t){
+  tela=t;sel=null;fila=[];alvo=null;clearTimeout(tempo);
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('at',b.dataset.t===t));
+  pad.style.display=t==='jogo'||t==='editar'?'block':'none';pad.className=t==='editar'?'edit':'';
+  $('ed').style.display=t==='editar'?'flex':'none';
+  $('map').style.display=t==='mapear'?'grid':'none';$('test').style.display=t==='testar'?'grid':'none';
+  if(t==='mapear')listar();desenhar();
+}
+document.querySelector('nav').onclick=e=>{if(e.target.dataset.t)abrir(e.target.dataset.t)};
+abrir('jogo');
 (function enviar(){
-  if(window.Android)$('st').textContent=Android.send(Array.from(pacote()).join(','));
+  if(window.Android){const s=Android.send(pacote().join(','));if($('st').textContent!==s){$('st').textContent=s;$('st').className=s==='Conectado'?'ok':''}}
   setTimeout(enviar,12);
 })();
-</script>
-</html>
+</script></html>
