@@ -20,6 +20,7 @@ public class MainActivity extends Activity {
   // A tela so deixa o ultimo pacote; outra thread escreve no USB
   final java.util.concurrent.atomic.AtomicReference<byte[]> pendente=new java.util.concurrent.atomic.AtomicReference<>();
   volatile long escrevendo=0;
+  String anterior; long enviado; // so envia quando algo muda
   @JavascriptInterface public synchronized String send(String csv){
     try{
       if(out==null){
@@ -35,7 +36,7 @@ public class MainActivity extends Activity {
         if(fd==null)return "Falha ao abrir";
         final FileOutputStream o=new FileOutputStream(fd.getFileDescriptor());
         final FileInputStream in=new FileInputStream(fd.getFileDescriptor());
-        out=o;escrevendo=0;
+        out=o;escrevendo=0;anterior=null;
         new Thread(()->{byte[] r=new byte[16384];
           try{int n;while((n=in.read(r))>=0)if(n>=3&&r[0]==0x5A)vibrar(Math.max(r[1]&255,r[2]&255));}catch(IOException e){}
           vibrar(0);}).start();
@@ -49,7 +50,10 @@ public class MainActivity extends Activity {
       }
       String[] s=csv.split(",");byte[] p=new byte[s.length];
       for(int i=0;i<s.length;i++)p[i]=(byte)Integer.parseInt(s[i]);
-      pendente.set(p);
+      // parado: nada vai pelo cabo. Segurando um botao: repete a cada 100 ms
+      boolean neutro=csv.equals("165,0,0,0,0,0,0,0,0,0");
+      long agora=SystemClock.uptimeMillis();
+      if(!csv.equals(anterior)||(!neutro&&agora-enviado>100)){pendente.set(p);anterior=csv;enviado=agora;}
       long t=escrevendo;
       return t!=0&&SystemClock.uptimeMillis()-t>1000?"Xbox nao esta lendo":"Conectado";
     }catch(Exception e){fechar(out);return "Desconectado";}
