@@ -79,7 +79,9 @@ public class MainActivity extends Activity {
   }
   InputDevice fisico(){
     for(int id:InputDevice.getDeviceIds()){InputDevice d=InputDevice.getDevice(id);
-      if(d!=null&&!d.isVirtual()&&controle(d.getSources()))return d;}
+      // controle de verdade tem analógico; o sensor de digital não tem
+      if(d!=null&&!d.isVirtual()&&(d.getSources()&InputDevice.SOURCE_JOYSTICK)==InputDevice.SOURCE_JOYSTICK
+         &&d.getMotionRange(MotionEvent.AXIS_X)!=null&&!d.getName().startsWith("uinput"))return d;}
     return null;
   }
   @JavascriptInterface public String controles(){InputDevice d=fisico();return d==null?"nenhum":d.getName();}
@@ -103,8 +105,14 @@ public class MainActivity extends Activity {
   }
   public boolean dispatchGenericMotionEvent(MotionEvent e){
     if(!controle(e.getSource()))return super.dispatchGenericMotionEvent(e);
-    for(int a:EIXOS){float v=e.getAxisValue(a);
-      js("tecla('a"+a+"+',"+Math.max(0,v)+");tecla('a"+a+"-',"+Math.max(0,-v)+")");}
+    InputDevice d=e.getDevice();
+    boolean temZ=d.getMotionRange(MotionEvent.AXIS_Z)!=null;
+    for(InputDevice.MotionRange r:d.getMotionRanges()){
+      int a=r.getAxis();float v=e.getAxisValue(a);
+      // em alguns controles o L2/R2 vem em RX/RY, indo de -1 a 1
+      if(temZ&&(a==MotionEvent.AXIS_RX||a==MotionEvent.AXIS_RY))v=(v-r.getMin())/r.getRange();
+      js("tecla('a"+a+"+',"+Math.max(0,v)+");tecla('a"+a+"-',"+Math.max(0,-v)+")");
+    }
     return true;
   }
 }
