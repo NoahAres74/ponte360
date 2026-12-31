@@ -157,129 +157,178 @@ void SendInterruptRequest(
 
 #define CTX 0x10000005
 #define BIND 0xa7553952
-static deviceHandle* dev; static HidControllerExtension* ext; static UsbTrb outTrb;
-static BYTE *inBuf, *outBuf; static BYTE ver[2];
-static volatile bool ligado, ocupado; static bool acessorio; static int passo;
-static BYTE usuario; static DWORD ultimo, numero; static XINPUT_GAMEPAD pad;
-static volatile DWORD visto; // VID:PID para o aviso de diagnostico
+#define MAXC 2
+struct Celular {
+    deviceHandle* volatile dev; HidControllerExtension* ext; UsbTrb outTrb;
+    BYTE *inBuf, *outBuf; BYTE ver[2]; char strBuf[64];
+    volatile bool ligado, ocupado, temVib; volatile DWORD vib; bool acessorio; int passo, erros;
+    BYTE usuario; DWORD ultimo, numero, guia; XINPUT_GAMEPAD pad;
+};
+static Celular C[MAXC];
+// Memoria do USB dentro do plugin: nada alocado na hora, nada some ao trocar de programa
+static HidControllerExtension EXT[MAXC][4]; static int vezEXT[MAXC];
+__declspec(align(16)) static BYTE IN_[MAXC][512];
+__declspec(align(16)) static BYTE OUT_[MAXC][512];
+static volatile LONG avisar=-1;
 static const char* TXT[6]={"Ponte360","Controle360","Controle para 360","1.0","","1"};
-static char strBuf[64];
 
-static void SendInterruptRequest_();
-static int recebeu(DWORD, int status){
-    if(!ligado) return 0;
-    static int vezes=0, erros=0;
-    if(vezes<8){ vezes++; Anotar(5,status,*(DWORD*)inBuf); }
-    // nao desiste no primeiro retorno diferente de zero
-    if(status) { if(++erros>50) return 0; } else erros=0;
-    BYTE x=0; for(int i=1;i<9;i++) x^=inBuf[i];
-    if(inBuf[0]==0xA5 && x==inBuf[9]){
+// Um retorno de chamada por celular, para saber de quem veio
+static void recebeu_(int n,int status);
+static void avancar_(int n,int status);
+template<int N> static int RX(DWORD,int s){ recebeu_(N,s); return 0; }
+template<int N> static int AV(DWORD,int s){ avancar_(N,s); return s; }
+template<int N> static int TX(DWORD,int){ C[N].ocupado=false; return 0; }
+typedef int(*CB)(DWORD,int);
+static const CB rx[MAXC]={RX<0>,RX<1>};
+static const CB av[MAXC]={AV<0>,AV<1>};
+static const CB tx[MAXC]={TX<0>,TX<1>};
+
+static void ler(int n){ SendInterruptRequest(C[n].dev,&C[n].ext->interruptTrb,C[n].inBuf,512,(DWORD)rx[n]); }
+
+static void recebeu_(int n,int status){
+    Celular& c=C[n];
+    if(!c.ligado) return;
+    if(status){ Anotar(5,n+1,status); return; } // erro ou cabo retirado: nao pede de novo
+    BYTE* p=c.inBuf;
+    BYTE x=0; for(int i=1;i<9;i++) x^=p[i];
+    if(p[0]==0xA5 && x==p[9]){
         static const WORD M[15]={0x1000,0x2000,0x4000,0x8000,0x100,0x200,0x20,0x10,0x40,0x80,0x400,1,2,4,8};
-        WORD app=inBuf[1]|(inBuf[2]<<8), b=0;
+        WORD app=p[1]|(p[2]<<8), b=0;
         for(int i=0;i<15;i++) if(app&(1<<i)) b|=M[i];
-        pad.wButtons=b; pad.bLeftTrigger=inBuf[3]; pad.bRightTrigger=inBuf[4];
-        pad.sThumbLX=(signed char)inBuf[5]*258; pad.sThumbLY=(signed char)inBuf[6]*258;
-        pad.sThumbRX=(signed char)inBuf[7]*258; pad.sThumbRY=(signed char)inBuf[8]*258;
-        ultimo=GetTickCount(); numero++;
+        c.pad.wButtons=b; c.pad.bLeftTrigger=p[3]; c.pad.bRightTrigger=p[4];
+        c.pad.sThumbLX=(signed char)p[5]*258; c.pad.sThumbLY=(signed char)p[6]*258;
+        c.pad.sThumbRX=(signed char)p[7]*258; c.pad.sThumbRY=(signed char)p[8]*258;
+        c.ultimo=GetTickCount(); c.numero++;
     }
-    inBuf[0]=0;
-    SendInterruptRequest_();
-    return 0;
+    p[0]=0;
+    ler(n);
 }
-static void SendInterruptRequest_(){ SendInterruptRequest(dev,&ext->interruptTrb,inBuf,512,(DWORD)recebeu); }
-static int enviou(DWORD,int){ ocupado=false; return 0; }
-
-static int avancar(DWORD, int status);
-static void controle(BYTE tipo,BYTE req,WORD idx,WORD len,void* d){
-    SendControlRequest(dev,&ext->controlTrb,tipo,req,0,idx,len,d,(DWORD)avancar);
+static void controle(int n,BYTE tipo,BYTE req,WORD idx,WORD len,void* d){
+    SendControlRequest(C[n].dev,&C[n].ext->controlTrb,tipo,req,0,idx,len,d,(DWORD)av[n]);
 }
-static bool abrir(int dir,UsbTrb* t){
-    usb_endpoint_descriptor* e=UsbdGetEndpointDescriptor(dev,0,2 /*bulk*/,dir);
-    return e && !NT_ERROR(UsbdOpenEndpoint(dev,2,e->bEndpointAddress,sw(e->wMaxPacketSize)&0x7FF,0,&t->endpoint));
+static bool abrir(int n,int dir,UsbTrb* t){
+    usb_endpoint_descriptor* e=UsbdGetEndpointDescriptor(C[n].dev,0,2 /*bulk*/,dir);
+    if(e) Anotar(6,e->bEndpointAddress,sw(e->wMaxPacketSize));
+    return e && !NT_ERROR(UsbdOpenEndpoint(C[n].dev,2,e->bEndpointAddress,sw(e->wMaxPacketSize)&0x7FF,0,&t->endpoint));
 }
-static int avancar(DWORD, int status){
-    Anotar(2,passo,status);
-    if(status) return status;
-    if(acessorio){ // depois de SET_CONFIGURATION
-        if(!abrir(1,&ext->interruptTrb) || !abrir(0,&outTrb)){ Anotar(3,0,0); return 0; }
+static void avancar_(int n,int status){
+    Celular& c=C[n];
+    Anotar(2,n+1,status);
+    if(status || !c.dev) return;
+    if(c.acessorio){ // depois de SET_CONFIGURATION
+        if(!abrir(n,1,&c.ext->interruptTrb) || !abrir(n,0,&c.outTrb)){ Anotar(3,0,0); return; }
         Anotar(3,1,0);
-        ligado=true; ocupado=false;
-        XamUserBindDeviceCallback(BIND,CTX,0,false,&usuario);
-        SendInterruptRequest_();
-        return 0;
+        c.ligado=true;
+        XamUserBindDeviceCallback(BIND+n,CTX+n,0,false,&c.usuario);
+        ler(n);
+        avisar=n;
+        return;
     }
-    int p=passo++;
-    if(p==0){ if(!ver[0]&&!ver[1]) return 0; }
-    if(p<6){ strcpy(strBuf,TXT[p]); controle(0x40,52,(WORD)p,(WORD)(strlen(strBuf)+1),strBuf); }
-    else if(p==6) controle(0x40,53,0,0,NULL); // o celular reconecta como 18D1:2D0x
-    return 0;
+    int p=c.passo++;
+    if(p==0 && !c.ver[0] && !c.ver[1]) return;
+    if(p<6){ strcpy(c.strBuf,TXT[p]); controle(n,0x40,52,(WORD)p,(WORD)(strlen(c.strBuf)+1),c.strBuf); }
+    else if(p==6) controle(n,0x40,53,0,0,NULL);
 }
+
+// So aparelho com cara de celular: pendrive, teclado e controle ficam de fora
+static bool ehCelular(WORD vid,WORD pid,BYTE classe){
+    if(vid==0x18D1 && (pid==0x2D00||pid==0x2D01)) return true;
+    if(classe!=0x06 && classe!=0xFF) return false;
+    static const WORD V[]={
+        0x22D9, // Oppo, Realme
+        0x2717, // Xiaomi, Redmi, Poco
+        0x0E8D, // MediaTek
+        0x05C6, // Qualcomm (Snapdragon)
+        0x18D1, // Google
+        0x2A70, // OnePlus
+        0x2D95, // Vivo
+        0x04E8, // Samsung
+        0x22B8, // Motorola
+        0x12D1, // Huawei, Honor
+        0x0FCE, // Sony
+        0x1004, // LG
+        0x0B05, // Asus
+        0x17EF, // Lenovo
+        0x19D2, // ZTE
+        0x1BBB, // TCL, Alcatel
+        0x2E04  // Nokia
+    };
+    for(int i=0;i<sizeof(V)/sizeof(V[0]);i++) if(V[i]==vid) return true;
+    return false;
+}
+static int livre(){ for(int i=0;i<MAXC;i++) if(!C[i].dev) return i; return -1; }
 
 static int AddHook(deviceHandle* h){
     usb_device_descriptor* d=UsbdGetDeviceDescriptor(h);
-    usb_interface_descriptor* i=UsbdGetInterfaceDescriptor(h);
+    BYTE* i=(BYTE*)UsbdGetInterfaceDescriptor(h);
     WORD vid=sw(d->idVendor), pid=sw(d->idProduct);
-    visto=((DWORD)vid<<16)|pid;
-    bool acc = vid==0x18D1 && (pid==0x2D00||pid==0x2D01);
-    bool celular = vid==0x2717 || vid==0x18D1 || vid==0x0E8D; // Xiaomi, Google, MediaTek
-    if(dev || !(acc||celular) || i->bInterfaceNumber!=0)
+    int n=livre();
+    if(n<0 || i[2]!=0 || !ehCelular(vid,pid,i[5]))
         return DAdd.GetOriginal<decltype(&AddHook)>()(h);
-    ext=new HidControllerExtension(); memset(ext,0,sizeof(*ext));
-    dev=h; h->driver=ext; ext->deviceHandle=h; acessorio=acc; passo=0;
+    Celular& c=C[n];
+    c.ext=&EXT[n][vezEXT[n]++&3]; memset(c.ext,0,sizeof(*c.ext));
+    c.ligado=false; c.ocupado=false; c.temVib=false; c.passo=0; c.erros=0; c.ver[0]=c.ver[1]=0;
+    memset(&c.pad,0,sizeof(c.pad));
+    c.acessorio = vid==0x18D1 && (pid==0x2D00||pid==0x2D01);
+    c.dev=h; h->driver=c.ext; c.ext->deviceHandle=h;
     UsbdAddDeviceComplete(h,0);
-    NTSTATUS s=UsbdOpenDefaultEndpoint(h,(DWORD*)&ext->controlTrb);
+    NTSTATUS s=UsbdOpenDefaultEndpoint(h,(DWORD*)&c.ext->controlTrb);
     if(NT_ERROR(s)) return s;
-    if(acc) SendControlRequest(h,&ext->controlTrb,0x00,9,1,0,0,NULL,(DWORD)avancar);
-    else controle(0xC0,51,0,2,ver);
+    if(c.acessorio) SendControlRequest(h,&c.ext->controlTrb,0x00,9,1,0,0,NULL,(DWORD)av[n]);
+    else controle(n,0xC0,51,0,2,c.ver);
     return 0;
 }
 static int RemHook(deviceHandle* h){
-    if(h!=dev) return DRem.GetOriginal<decltype(&RemHook)>()(h);
-    Anotar(4,0,0);
-    bool estava=ligado; ligado=false; dev=NULL;
-    h->driver->cleanupDone=1; h->driver=NULL; ext=NULL; // sem delete: o kernel ainda pode usar
-    if(estava) XamUserBindDeviceCallback(BIND,CTX,0,true,0);
-    return 0;
+    for(int n=0;n<MAXC;n++){
+        Celular& c=C[n];
+        if(c.dev!=h) continue;
+        Anotar(4,n+1,0);
+        bool estava=c.ligado; c.ligado=false; c.dev=NULL;
+        h->driver->cleanupDone=1; h->driver=NULL; c.ext=NULL; // sem delete: o kernel ainda pode usar
+        if(estava) XamUserBindDeviceCallback(BIND+n,CTX+n,0,true,0);
+        return 0;
+    }
+    return DRem.GetOriginal<decltype(&RemHook)>()(h);
 }
-
-// O kernel escolhe o driver aqui. ctx+84 = idVendor/idProduct; iface = descritor de interface
 static void* LookHook(BYTE* ctx, BYTE* iface){
     WORD vid=sw(*(WORD*)(ctx+84)), pid=sw(*(WORD*)(ctx+86));
     void* r=DLook.GetOriginal<decltype(&LookHook)>()(ctx,iface);
     Anotar(1,((DWORD)vid<<16)|pid,((DWORD)iface[2]<<24)|((DWORD)iface[5]<<16)|((DWORD)iface[6]<<8)|iface[7]);
-    if(!dev && iface[2]==0 && (vid==0x2717||vid==0x18D1||vid==0x0E8D))
+    if(livre()>=0 && iface[2]==0 && ehCelular(vid,pid,iface[5]))
         return (void*)0x80172274; // driver HID do kernel -> AddHook
     return r;
 }
-static bool meu(DWORD u){ if((u&0xFF)==0xFF) u=0; return ligado && u==usuario; }
-static DWORD SetHook(DWORD u,DWORD f,XINPUT_VIBRATION* v,BYTE a,BYTE b,BYTE c){
-    DWORD r=DSet.GetOriginal<decltype(&SetHook)>()(u,f,v,a,b,c);
-    if(!meu(u)) return r;
-    if(v && !ocupado){
-        ocupado=true;
-        outBuf[0]=0x5A; outBuf[1]=v->wLeftMotorSpeed>>8; outBuf[2]=v->wRightMotorSpeed>>8;
-        SendInterruptRequest(dev,&outTrb,outBuf,3,(DWORD)enviou);
-    }
+
+static int dono(DWORD u){
+    if((u&0xFF)==0xFF) u=0;
+    for(int n=0;n<MAXC;n++) if(C[n].ligado && C[n].usuario==u) return n;
+    return -1;
+}
+static DWORD SetHook(DWORD u,DWORD f,XINPUT_VIBRATION* v,BYTE a,BYTE b,BYTE e){
+    DWORD r=DSet.GetOriginal<decltype(&SetHook)>()(u,f,v,a,b,e);
+    int n=dono(u);
+    if(n<0) return r;
+    if(v){ C[n].vib=(v->wLeftMotorSpeed&0xFF00)|(v->wRightMotorSpeed>>8); if(!C[n].temVib){ C[n].temVib=true; Anotar(7,n+1,C[n].vib); } } // so registra
     return ERROR_SUCCESS;
 }
-static DWORD CapsHook(DWORD x,DWORD u,DWORD f,XINPUT_CAPABILITIES_EX* c){
-    DWORD r=DCaps.GetOriginal<decltype(&CapsHook)>()(x,u,f,c);
-    if(!c || r!=ERROR_DEVICE_NOT_CONNECTED || !meu(u)) return r;
-    memset(c,0,sizeof(*c));
-    c->Type=XINPUT_DEVTYPE_GAMEPAD; c->SubType=XINPUT_DEVSUBTYPE_GAMEPAD;
-    c->Vibration.wLeftMotorSpeed=c->Vibration.wRightMotorSpeed=0xFFFF;
+static DWORD CapsHook(DWORD x,DWORD u,DWORD f,XINPUT_CAPABILITIES_EX* p){
+    DWORD r=DCaps.GetOriginal<decltype(&CapsHook)>()(x,u,f,p);
+    if(!p || r!=ERROR_DEVICE_NOT_CONNECTED || dono(u)<0) return r;
+    memset(p,0,sizeof(*p));
+    p->Type=XINPUT_DEVTYPE_GAMEPAD; p->SubType=XINPUT_DEVSUBTYPE_GAMEPAD;
+    p->Vibration.wLeftMotorSpeed=p->Vibration.wRightMotorSpeed=0xFFFF;
     return ERROR_SUCCESS;
 }
-static NTSTATUS ReadHook(DWORD ctx,PDWORD n,PXINPUT_GAMEPAD g,PBOOL u){
-    if(ctx!=CTX || !ligado) return DRead.GetOriginal<decltype(&ReadHook)>()(ctx,n,g,u);
+static NTSTATUS ReadHook(DWORD ctx,PDWORD num,PXINPUT_GAMEPAD g,PBOOL u){
+    DWORD n=ctx-CTX;
+    if(n>=MAXC || !C[n].ligado) return DRead.GetOriginal<decltype(&ReadHook)>()(ctx,num,g,u);
     if(!g) return ERROR_INVALID_PARAMETER;
-    if(GetTickCount()-ultimo>300){ memset(&pad,0,sizeof(pad)); numero++; }
-    static DWORD guia;
-    if((pad.wButtons&0x400) && GetTickCount()-guia>1000){ guia=GetTickCount(); XamInputSendXenonButtonPress(usuario); }
-    *g=pad; if(n)*n=numero; if(u)*u=FALSE;
+    Celular& c=C[n];
+    if(GetTickCount()-c.ultimo>300){ memset(&c.pad,0,sizeof(c.pad)); c.numero++; }
+    if((c.pad.wButtons&0x400) && GetTickCount()-c.guia>1000){ c.guia=GetTickCount(); XamInputSendXenonButtonPress(c.usuario); }
+    *g=c.pad; if(num)*num=c.numero; if(u)*u=FALSE;
     return STATUS_SUCCESS;
 }
-// Mostra o VID:PID de tudo que chega ao gancho (diagnostico)
 static void Registrar(const char* texto){
     HANDLE f=CreateFileA("P360:\\ponte360.log",GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
     if(f==INVALID_HANDLE_VALUE) return;
@@ -288,29 +337,31 @@ static void Registrar(const char* texto){
     CloseHandle(f);
 }
 static DWORD WINAPI Avisos(LPVOID){
-    static WCHAR msg[64]; DWORD antes=0;
+    static WCHAR msg[64]; LONG lidos=0;
     Sleep(20000);
     STRING nome, alvo;
     RtlInitAnsiString(&nome,"\\System??\\P360:");
     RtlInitAnsiString(&alvo,"\\Device\\Harddisk0\\Partition1");
     ObCreateSymbolicLink(&nome,&alvo);
+    DeleteFileA("P360:\\ponte360_anterior.log"); // guarda o log de antes de um travamento
+    MoveFileA("P360:\\ponte360.log","P360:\\ponte360_anterior.log");
     Registrar("carregado\r\n");
-    XNotifyQueueUI(XNOTIFYUI_TYPE_GENERIC,XUSER_INDEX_ANY,XNOTIFYUI_PRIORITY_DEFAULT,L"Ponte360 carregado",0);
     for(;;){
         Sleep(1000);
-        static LONG lidos=0;
         while(lidos<nEv){
             int i=lidos++&63; char l[80];
             if(evT[i]==1) sprintf_s(l,"aparelho %04X:%04X interface %u classe %02X/%02X/%02X\r\n",evA[i]>>16,evA[i]&0xFFFF,evB[i]>>24,(evB[i]>>16)&255,(evB[i]>>8)&255,evB[i]&255);
-            else if(evT[i]==2) sprintf_s(l,"aoa passo %u status %08X\r\n",evA[i],evB[i]);
+            else if(evT[i]==2) sprintf_s(l,"celular %u aoa status %08X\r\n",evA[i],evB[i]);
             else if(evT[i]==3) sprintf_s(l,"endpoints %s\r\n",evA[i]?"ok":"falharam");
-            else if(evT[i]==5) sprintf_s(l,"dados status %08X inicio %08X\r\n",evA[i],evB[i]);
-            else sprintf_s(l,"removido\r\n");
+            else if(evT[i]==6) sprintf_s(l,"endpoint %02X tamanho %u\r\n",evA[i],evB[i]);
+            else if(evT[i]==5) sprintf_s(l,"celular %u leitura parou %08X\r\n",evA[i],evB[i]);
+            else if(evT[i]==7) sprintf_s(l,"celular %u vibracao pedida %04X (envio desligado)\r\n",evA[i],evB[i]);
+            else sprintf_s(l,"celular %u removido\r\n",evA[i]);
             Registrar(l);
         }
-        if(visto!=antes){ antes=visto;
-            char linha[48]; sprintf_s(linha,"USB %04X:%04X\r\n",antes>>16,antes&0xFFFF); Registrar(linha);
-            swprintf_s(msg,L"Ponte360: USB %04X:%04X",antes>>16,antes&0xFFFF);
+        LONG a=InterlockedExchange(&avisar,-1);
+        if(a>=0){
+            swprintf_s(msg,L"Ponte360: celular %d conectado (jogador %d)",a+1,C[a].usuario+1);
             XNotifyQueueUI(XNOTIFYUI_TYPE_GENERIC,XUSER_INDEX_ANY,XNOTIFYUI_PRIORITY_DEFAULT,msg,0);
         }
     }
@@ -331,7 +382,7 @@ BOOL APIENTRY DllMain(HANDLE, DWORD reason, PVOID){
     XexGetProcedureAddress(x,402,&set);
     UsbdGetInterfaceDescriptor=(usb_interface_descriptor_func_t)0x800D8500;
     XamUserBindDeviceCallback=(xam_user_bind_device_callback_func_t)0x816D9060;
-    inBuf=(BYTE*)calloc(1,512); outBuf=(BYTE*)calloc(1,512);
+    for(int n=0;n<MAXC;n++){ C[n].inBuf=IN_[n]; C[n].outBuf=OUT_[n]; }
     DLook=Detour((void*)0x800D6278,(void*)LookHook); DLook.Install();
     DAdd=Detour((void*)0x800E4D68,(void*)AddHook); DAdd.Install();
     DRem=Detour((void*)0x800E4D28,(void*)RemHook); DRem.Install();
