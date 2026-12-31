@@ -1,0 +1,623 @@
+ ponte360
+
+ Timestamp is 6b362963 (Thu Dec 31 07:07:31 2026)
+
+ Preferred load address is 81f00000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000000f8H .idata$5                DATA
+ 0001:00000100 00001b18H .rdata                  DATA
+ 0001:00001c18 00000070H .rdata$debug            DATA
+ 0001:00001c88 0000020cH .xdata                  DATA
+ 0002:00000000 000004f8H .pdata                  DATA
+ 0003:00000000 0000d740H .text                   CODE
+ 0003:0000d740 0000005cH .text$yc                CODE
+ 0003:0000d7a0 0000023cH .text$yd                CODE
+ 0003:0000d9dc 00000370H .xidata                 CODE
+ 0003:0000dd4c 00000000H .xedata                 CODE
+ 0004:00000000 00000004H .CRT$RIA                DATA
+ 0004:00000004 00000004H .CRT$RII10              DATA
+ 0004:00000008 00000004H .CRT$RII20              DATA
+ 0004:0000000c 00000004H .CRT$RIZ                DATA
+ 0004:00000010 00000004H .CRT$XCA                DATA
+ 0004:00000014 00000018H .CRT$XCU                DATA
+ 0004:0000002c 00000004H .CRT$XCZ                DATA
+ 0004:00000030 00000004H .CRT$XIA                DATA
+ 0004:00000034 00000008H .CRT$XIC                DATA
+ 0004:0000003c 00000004H .CRT$XIZ                DATA
+ 0004:00000040 00000004H .CRT$XPA                DATA
+ 0004:00000044 00000004H .CRT$XPXA               DATA
+ 0004:00000048 00000004H .CRT$XPZ                DATA
+ 0004:0000004c 00000004H .CRT$XTA                DATA
+ 0004:00000050 00000004H .CRT$XTZ                DATA
+ 0004:00000060 00000aecH .data                   DATA
+ 0004:00000b60 00001530H .bss                    DATA
+ 0005:00000000 00000028H .idata$2                DATA
+ 0005:00000028 00000014H .idata$3                DATA
+ 0005:0000003c 000000f8H .idata$4                DATA
+ 0005:00000134 00000034H .idata$6                DATA
+ 0006:00000000 00000030H .XBLD$V                 DATA
+ 0006:00000030 00000030H .XBLD$W                 DATA
+
+  Address         Publics by Value              Rva+Base       Lib:Object
+
+ 0000:00000000       ___safe_se_handler_count   00000000     <absolute>
+ 0000:00000000       ___safe_se_handler_table   00000000     <absolute>
+ 0001:00000000       __imp_CreateFileA          81f00400     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000004       __imp_SetFilePointer       81f00404     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000008       __imp_GetTickCount         81f00408     xkelib:xam.xex@21256.0+1861.0
+ 0001:0000000c       __imp_WriteFile            81f0040c     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000010       __imp_XNotifyQueueUI       81f00410     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000014       __imp_Sleep                81f00414     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000018       __imp_GetModuleHandleA     81f00418     xkelib:xam.xex@21256.0+1861.0
+ 0001:0000001c       __imp_CloseHandle          81f0041c     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000020       __imp_ResumeThread         81f00420     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000024       __imp_DeleteFileA          81f00424     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000028       __imp_GetCurrentThreadId   81f00428     xkelib:xam.xex@21256.0+1861.0
+ 0001:0000002c       __imp_OutputDebugStringA   81f0042c     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000030       __imp_GetProcessHeap       81f00430     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000034       __imp_GetLastError         81f00434     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000038       __imp_OutputDebugStringW   81f00438     xkelib:xam.xex@21256.0+1861.0
+ 0001:0000003c       __imp_XamInputSendXenonButtonPress 81f0043c     xav:xam.xex@21256.0+1861.0
+ 0001:00000040       __imp_FlushFileBuffers     81f00440     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000044       \177xam.xex@21256.0+1861_NULL_THUNK_DATA 81f00444     xkelib:xam.xex@21256.0+1861.0
+ 0001:00000048       __imp_NtOpenFile           81f00448     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:0000004c       __imp_ObDereferenceObject  81f0044c     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000050       __imp_ObReferenceObjectByHandle 81f00450     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000054       __imp_ExThreadObjectType   81f00454     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000054       ExThreadObjectType         81f00454     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000058       __imp_NtSetInformationFile 81f00458     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:0000005c       __imp_KeSetAffinityThread  81f0045c     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000060       __imp_KeDebugMonitorData   81f00460     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000060       KeDebugMonitorData         81f00460     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000064       __imp_RtlLeaveCriticalSection 81f00464     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000068       __imp_RtlEnterCriticalSection 81f00468     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:0000006c       __imp_NtCreateFile         81f0046c     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000070       __imp_KeGetCurrentProcessType 81f00470     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000074       __imp_RtlNtStatusToDosError 81f00474     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000078       __imp_NtQueryFullAttributesFile 81f00478     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:0000007c       __imp_NtQueryInformationFile 81f0047c     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000080       __imp_NtQueryVolumeInformationFile 81f00480     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000084       __imp_NtQueryDirectoryFile 81f00484     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000088       __imp_NtReadFileScatter    81f00488     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:0000008c       __imp_NtReadFile           81f0048c     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000090       __imp_NtDuplicateObject    81f00490     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000094       __imp_NtClose              81f00494     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:00000098       __imp___C_specific_handler 81f00498     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:0000009c       __imp_ExTerminateThread    81f0049c     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000a0       __imp_XboxKrnlVersion      81f004a0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000a0       XboxKrnlVersion            81f004a0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000a4       __imp_XexGetProcedureAddress 81f004a4     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000a8       __imp_ObCreateSymbolicLink 81f004a8     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000ac       __imp_RtlInitAnsiString    81f004ac     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000b0       __imp_ExCreateThread       81f004b0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000b4       __imp_KeBugCheck           81f004b4     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000b8       __imp_TlsGetValue          81f004b8     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000bc       __imp_TlsSetValue          81f004bc     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000c0       __imp_TlsFree              81f004c0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000c4       __imp_TlsAlloc             81f004c4     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000c8       __imp_RtlInitializeCriticalSectionAndSpinCount 81f004c8     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000cc       __imp_RtlImageXexHeaderField 81f004cc     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000d0       __imp_XexExecutableModuleHandle 81f004d0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000d0       XexExecutableModuleHandle  81f004d0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000d4       __imp_NtAllocateVirtualMemory 81f004d4     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000d8       __imp_KeBugCheckEx         81f004d8     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000dc       __imp_NtFreeVirtualMemory  81f004dc     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000e0       __imp_RtlCompareMemoryUlong 81f004e0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000e4       __imp_RtlInitializeCriticalSection 81f004e4     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000e8       __imp_NtQueryVirtualMemory 81f004e8     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000ec       __imp_RtlRaiseException    81f004ec     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000f0       __imp_XboxHardwareInfo     81f004f0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000f0       XboxHardwareInfo           81f004f0     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000000f4       \177xboxkrnl.exe@21256.0+1861_NULL_THUNK_DATA 81f004f4     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0001:000002b8       ??_C@_1O@FIOHOELG@?$CI?$AAn?$AAu?$AAl?$AAl?$AA?$CJ?$AA?$AA?$AA@ 81f006b8     LIBCMT:output.obj
+ 0001:000002c8       ??_C@_06OJHGLDPL@?$CInull?$CJ?$AA@ 81f006c8     LIBCMT:output.obj
+ 0001:000002d0       __nullstring               81f006d0     LIBCMT:output.obj
+ 0001:000002d4       __wnullstring              81f006d4     LIBCMT:output.obj
+ 0001:000002d8       __lookuptable              81f006d8     LIBCMT:output.obj
+ 0001:000003a8       __lookuptable_s            81f007a8     LIBCMT:outputs.obj
+ 0001:000004e8       _XcptActTab                81f008e8     LIBCMT:winxfltr.obj
+ 0001:00000578       _First_FPE_Indx            81f00978     LIBCMT:winxfltr.obj
+ 0001:0000057c       _Num_FPE                   81f0097c     LIBCMT:winxfltr.obj
+ 0001:00000580       _XcptActTabSize            81f00980     LIBCMT:winxfltr.obj
+ 0001:00000584       _XcptActTabCount           81f00984     LIBCMT:winxfltr.obj
+ 0001:00000588       ??_C@_1BC@MJFMCNON@H?$AAH?$AA?3?$AAm?$AAm?$AA?3?$AAs?$AAs?$AA?$AA?$AA@ 81f00988     LIBCMT:nlsdata2.obj
+ 0001:0000059c       ??_C@_1CI@EHCJNPL@d?$AAd?$AAd?$AAd?$AA?0?$AA?5?$AAM?$AAM?$AAM?$AAM?$AA?5?$AAd?$AAd?$AA?0?$AA?5?$AAy?$AAy?$AAy?$AAy?$AA?$AA?$AA@ 81f0099c     LIBCMT:nlsdata2.obj
+ 0001:000005c4       ??_C@_1BC@CHCMMOD@M?$AAM?$AA?1?$AAd?$AAd?$AA?1?$AAy?$AAy?$AA?$AA?$AA@ 81f009c4     LIBCMT:nlsdata2.obj
+ 0001:000005d8       ??_C@_15OGMIPAE@P?$AAM?$AA?$AA?$AA@ 81f009d8     LIBCMT:nlsdata2.obj
+ 0001:000005e0       ??_C@_15FDOMDBDG@A?$AAM?$AA?$AA?$AA@ 81f009e0     LIBCMT:nlsdata2.obj
+ 0001:000005e8       ??_C@_1BC@OCALHKDH@D?$AAe?$AAc?$AAe?$AAm?$AAb?$AAe?$AAr?$AA?$AA?$AA@ 81f009e8     LIBCMT:nlsdata2.obj
+ 0001:000005fc       ??_C@_1BC@BOAAMNLB@N?$AAo?$AAv?$AAe?$AAm?$AAb?$AAe?$AAr?$AA?$AA?$AA@ 81f009fc     LIBCMT:nlsdata2.obj
+ 0001:00000610       ??_C@_1BA@OJKBMMBB@O?$AAc?$AAt?$AAo?$AAb?$AAe?$AAr?$AA?$AA?$AA@ 81f00a10     LIBCMT:nlsdata2.obj
+ 0001:00000620       ??_C@_1BE@GAENAHID@S?$AAe?$AAp?$AAt?$AAe?$AAm?$AAb?$AAe?$AAr?$AA?$AA?$AA@ 81f00a20     LIBCMT:nlsdata2.obj
+ 0001:00000634       ??_C@_1O@KKPCHJNF@A?$AAu?$AAg?$AAu?$AAs?$AAt?$AA?$AA?$AA@ 81f00a34     LIBCMT:nlsdata2.obj
+ 0001:00000644       ??_C@_19OOHLCIAP@J?$AAu?$AAl?$AAy?$AA?$AA?$AA@ 81f00a44     LIBCMT:nlsdata2.obj
+ 0001:00000650       ??_C@_19IBIHCBHL@J?$AAu?$AAn?$AAe?$AA?$AA?$AA@ 81f00a50     LIBCMT:nlsdata2.obj
+ 0001:0000065c       ??_C@_1M@MNFHNKBA@A?$AAp?$AAr?$AAi?$AAl?$AA?$AA?$AA@ 81f00a5c     LIBCMT:nlsdata2.obj
+ 0001:00000668       ??_C@_1M@DBEPKOJI@M?$AAa?$AAr?$AAc?$AAh?$AA?$AA?$AA@ 81f00a68     LIBCMT:nlsdata2.obj
+ 0001:00000674       ??_C@_1BC@JEAJLMLK@F?$AAe?$AAb?$AAr?$AAu?$AAa?$AAr?$AAy?$AA?$AA?$AA@ 81f00a74     LIBCMT:nlsdata2.obj
+ 0001:00000688       ??_C@_1BA@CALACNJP@J?$AAa?$AAn?$AAu?$AAa?$AAr?$AAy?$AA?$AA?$AA@ 81f00a88     LIBCMT:nlsdata2.obj
+ 0001:00000698       ??_C@_17DBNKPMLI@D?$AAe?$AAc?$AA?$AA?$AA@ 81f00a98     LIBCMT:nlsdata2.obj
+ 0001:000006a0       ??_C@_17MFPHNKMM@N?$AAo?$AAv?$AA?$AA?$AA@ 81f00aa0     LIBCMT:nlsdata2.obj
+ 0001:000006a8       ??_C@_17KFPEOIBH@O?$AAc?$AAt?$AA?$AA?$AA@ 81f00aa8     LIBCMT:nlsdata2.obj
+ 0001:000006b0       ??_C@_17INMDEDNB@S?$AAe?$AAp?$AA?$AA?$AA@ 81f00ab0     LIBCMT:nlsdata2.obj
+ 0001:000006b8       ??_C@_17EALOMEB@A?$AAu?$AAg?$AA?$AA?$AA@ 81f00ab8     LIBCMT:nlsdata2.obj
+ 0001:000006c0       ??_C@_17KFJFHFK@J?$AAu?$AAl?$AA?$AA?$AA@ 81f00ac0     LIBCMT:nlsdata2.obj
+ 0001:000006c8       ??_C@_17JNNIDDE@J?$AAu?$AAn?$AA?$AA?$AA@ 81f00ac8     LIBCMT:nlsdata2.obj
+ 0001:000006d0       ??_C@_17EAHDDJAN@M?$AAa?$AAy?$AA?$AA?$AA@ 81f00ad0     LIBCMT:nlsdata2.obj
+ 0001:000006d8       ??_C@_17NGAGACKK@A?$AAp?$AAr?$AA?$AA?$AA@ 81f00ad8     LIBCMT:nlsdata2.obj
+ 0001:000006e0       ??_C@_17EMCGNGOM@M?$AAa?$AAr?$AA?$AA?$AA@ 81f00ae0     LIBCMT:nlsdata2.obj
+ 0001:000006e8       ??_C@_17KHIHIHKG@F?$AAe?$AAb?$AA?$AA?$AA@ 81f00ae8     LIBCMT:nlsdata2.obj
+ 0001:000006f0       ??_C@_17JMLNLCHG@J?$AAa?$AAn?$AA?$AA?$AA@ 81f00af0     LIBCMT:nlsdata2.obj
+ 0001:000006f8       ??_C@_1BC@NBEKGPJA@S?$AAa?$AAt?$AAu?$AAr?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00af8     LIBCMT:nlsdata2.obj
+ 0001:0000070c       ??_C@_1O@OFCJHBFH@F?$AAr?$AAi?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00b0c     LIBCMT:nlsdata2.obj
+ 0001:0000071c       ??_C@_1BC@GEHMNMPB@T?$AAh?$AAu?$AAr?$AAs?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00b1c     LIBCMT:nlsdata2.obj
+ 0001:00000730       ??_C@_1BE@DHGENFEJ@W?$AAe?$AAd?$AAn?$AAe?$AAs?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00b30     LIBCMT:nlsdata2.obj
+ 0001:00000744       ??_C@_1BA@NIFMFKNC@T?$AAu?$AAe?$AAs?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00b44     LIBCMT:nlsdata2.obj
+ 0001:00000754       ??_C@_1O@DODCKPB@M?$AAo?$AAn?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00b54     LIBCMT:nlsdata2.obj
+ 0001:00000764       ??_C@_1O@BFLBMNE@S?$AAu?$AAn?$AAd?$AAa?$AAy?$AA?$AA?$AA@ 81f00b64     LIBCMT:nlsdata2.obj
+ 0001:00000774       ??_C@_17HPEKENMN@S?$AAa?$AAt?$AA?$AA?$AA@ 81f00b74     LIBCMT:nlsdata2.obj
+ 0001:0000077c       ??_C@_17HJBCCDNF@F?$AAr?$AAi?$AA?$AA?$AA@ 81f00b7c     LIBCMT:nlsdata2.obj
+ 0001:00000784       ??_C@_17LGDPHLAF@T?$AAh?$AAu?$AA?$AA?$AA@ 81f00b84     LIBCMT:nlsdata2.obj
+ 0001:0000078c       ??_C@_17GCKDGMGO@W?$AAe?$AAd?$AA?$AA?$AA@ 81f00b8c     LIBCMT:nlsdata2.obj
+ 0001:00000794       ??_C@_17DCGJILEG@T?$AAu?$AAe?$AA?$AA?$AA@ 81f00b94     LIBCMT:nlsdata2.obj
+ 0001:0000079c       ??_C@_17OGCKDCJJ@M?$AAo?$AAn?$AA?$AA?$AA@ 81f00b9c     LIBCMT:nlsdata2.obj
+ 0001:000007a4       ??_C@_17PLJLFKCJ@S?$AAu?$AAn?$AA?$AA?$AA@ 81f00ba4     LIBCMT:nlsdata2.obj
+ 0001:000007ac       ??_C@_08JCCMCCIL@HH?3mm?3ss?$AA@ 81f00bac     LIBCMT:nlsdata2.obj
+ 0001:000007b8       ??_C@_0BE@CKGJFCPC@dddd?0?5MMMM?5dd?0?5yyyy?$AA@ 81f00bb8     LIBCMT:nlsdata2.obj
+ 0001:000007cc       ??_C@_08BPBNCDIB@MM?1dd?1yy?$AA@ 81f00bcc     LIBCMT:nlsdata2.obj
+ 0001:000007d8       ??_C@_02CJNFDJBF@PM?$AA@   81f00bd8     LIBCMT:nlsdata2.obj
+ 0001:000007dc       ??_C@_02DEDBPAFC@AM?$AA@   81f00bdc     LIBCMT:nlsdata2.obj
+ 0001:000007e0       ??_C@_08EDHMEBNP@December?$AA@ 81f00be0     LIBCMT:nlsdata2.obj
+ 0001:000007ec       ??_C@_08HCHEGEOA@November?$AA@ 81f00bec     LIBCMT:nlsdata2.obj
+ 0001:000007f8       ??_C@_07JJNFCEND@October?$AA@ 81f00bf8     LIBCMT:nlsdata2.obj
+ 0001:00000800       ??_C@_09BHHEALKD@September?$AA@ 81f00c00     LIBCMT:nlsdata2.obj
+ 0001:0000080c       ??_C@_06LBBHFDDG@August?$AA@ 81f00c0c     LIBCMT:nlsdata2.obj
+ 0001:00000814       ??_C@_04MIEPOIFP@July?$AA@ 81f00c14     LIBCMT:nlsdata2.obj
+ 0001:0000081c       ??_C@_04CNLMGBGM@June?$AA@ 81f00c1c     LIBCMT:nlsdata2.obj
+ 0001:00000824       ??_C@_05DMJDNLEJ@April?$AA@ 81f00c24     LIBCMT:nlsdata2.obj
+ 0001:0000082c       ??_C@_05HPCKOFNC@March?$AA@ 81f00c2c     LIBCMT:nlsdata2.obj
+ 0001:00000834       ??_C@_08GNJGEPFN@February?$AA@ 81f00c34     LIBCMT:nlsdata2.obj
+ 0001:00000840       ??_C@_07CGJPFGJA@January?$AA@ 81f00c40     LIBCMT:nlsdata2.obj
+ 0001:00000848       ??_C@_03MKABNOCG@Dec?$AA@  81f00c48     LIBCMT:nlsdata2.obj
+ 0001:0000084c       ??_C@_03JPJOFNIA@Nov?$AA@  81f00c4c     LIBCMT:nlsdata2.obj
+ 0001:00000850       ??_C@_03BMAOKBAD@Oct?$AA@  81f00c50     LIBCMT:nlsdata2.obj
+ 0001:00000854       ??_C@_03GGCAPAJC@Sep?$AA@  81f00c54     LIBCMT:nlsdata2.obj
+ 0001:00000858       ??_C@_03IFJFEIGA@Aug?$AA@  81f00c58     LIBCMT:nlsdata2.obj
+ 0001:0000085c       ??_C@_03LBGABGKK@Jul?$AA@  81f00c5c     LIBCMT:nlsdata2.obj
+ 0001:00000860       ??_C@_03IDFGHECI@Jun?$AA@  81f00c60     LIBCMT:nlsdata2.obj
+ 0001:00000864       ??_C@_03CNMDKL@May?$AA@    81f00c64     LIBCMT:nlsdata2.obj
+ 0001:00000868       ??_C@_03LEOLGMJP@Apr?$AA@  81f00c68     LIBCMT:nlsdata2.obj
+ 0001:0000086c       ??_C@_03ODNJBKGA@Mar?$AA@  81f00c6c     LIBCMT:nlsdata2.obj
+ 0001:00000870       ??_C@_03HJBDCHOM@Feb?$AA@  81f00c70     LIBCMT:nlsdata2.obj
+ 0001:00000874       ??_C@_03JIHJHPIE@Jan?$AA@  81f00c74     LIBCMT:nlsdata2.obj
+ 0001:00000878       ??_C@_08INBOOONO@Saturday?$AA@ 81f00c78     LIBCMT:nlsdata2.obj
+ 0001:00000884       ??_C@_06JECMNKMI@Friday?$AA@ 81f00c84     LIBCMT:nlsdata2.obj
+ 0001:0000088c       ??_C@_08HACCIKIA@Thursday?$AA@ 81f00c8c     LIBCMT:nlsdata2.obj
+ 0001:00000898       ??_C@_09DLIGFAKA@Wednesday?$AA@ 81f00c98     LIBCMT:nlsdata2.obj
+ 0001:000008a4       ??_C@_07BAAGCFCM@Tuesday?$AA@ 81f00ca4     LIBCMT:nlsdata2.obj
+ 0001:000008ac       ??_C@_06JLEDEDGH@Monday?$AA@ 81f00cac     LIBCMT:nlsdata2.obj
+ 0001:000008b4       ??_C@_06OOPIFAJ@Sunday?$AA@ 81f00cb4     LIBCMT:nlsdata2.obj
+ 0001:000008bc       ??_C@_03FEFJNEK@Sat?$AA@   81f00cbc     LIBCMT:nlsdata2.obj
+ 0001:000008c0       ??_C@_03IDIOELNC@Fri?$AA@  81f00cc0     LIBCMT:nlsdata2.obj
+ 0001:000008c4       ??_C@_03IOFIKPDN@Thu?$AA@  81f00cc4     LIBCMT:nlsdata2.obj
+ 0001:000008c8       ??_C@_03MHOMLAJA@Wed?$AA@  81f00cc8     LIBCMT:nlsdata2.obj
+ 0001:000008cc       ??_C@_03NAGEINEP@Tue?$AA@  81f00ccc     LIBCMT:nlsdata2.obj
+ 0001:000008d0       ??_C@_03PDAGKDH@Mon?$AA@   81f00cd0     LIBCMT:nlsdata2.obj
+ 0001:000008d4       ??_C@_03KOEHGMDN@Sun?$AA@  81f00cd4     LIBCMT:nlsdata2.obj
+ 0001:000008d8       ??_C@_1BO@DNACCPIH@r?$AAu?$AAn?$AAt?$AAi?$AAm?$AAe?$AA?5?$AAe?$AAr?$AAr?$AAo?$AAr?$AA?5?$AA?$AA?$AA@ 81f00cd8     LIBCMT:crt0msg.obj
+ 0001:000008f8       ??_C@_13NDCMKFDF@?6?$AA?$AA?$AA@ 81f00cf8     LIBCMT:crt0msg.obj
+ 0001:000008fc       ??_C@_1BK@BKHCFLK@T?$AAL?$AAO?$AAS?$AAS?$AA?5?$AAe?$AAr?$AAr?$AAo?$AAr?$AA?6?$AA?$AA?$AA@ 81f00cfc     LIBCMT:crt0msg.obj
+ 0001:00000918       ??_C@_1BI@NEHCOKEB@S?$AAI?$AAN?$AAG?$AA?5?$AAe?$AAr?$AAr?$AAo?$AAr?$AA?6?$AA?$AA?$AA@ 81f00d18     LIBCMT:crt0msg.obj
+ 0001:00000930       ??_C@_1BM@IPCMNCMO@D?$AAO?$AAM?$AAA?$AAI?$AAN?$AA?5?$AAe?$AAr?$AAr?$AAo?$AAr?$AA?6?$AA?$AA?$AA@ 81f00d30     LIBCMT:crt0msg.obj
+ 0001:00000950       ??_C@_1BOK@PPFHHHGG@R?$AA6?$AA0?$AA3?$AA3?$AA?6?$AA?9?$AA?5?$AAA?$AAt?$AAt?$AAe?$AAm?$AAp?$AAt?$AA?5?$AAt?$AAo?$AA?5?$AAu?$AAs?$AAe?$AA?5?$AAM?$AAS?$AAI?$AAL?$AA?5?$AAc?$AAo?$AAd?$AAe?$AA@ 81f00d50     LIBCMT:crt0msg.obj
+ 0001:00000b40       ??_C@_1GC@CELKAOCP@R?$AA6?$AA0?$AA3?$AA2?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAl?$AAo?$AAc?$AA@ 81f00f40     LIBCMT:crt0msg.obj
+ 0001:00000ba8       ??_C@_1MC@CPMDKOEN@R?$AA6?$AA0?$AA3?$AA1?$AA?6?$AA?9?$AA?5?$AAA?$AAt?$AAt?$AAe?$AAm?$AAp?$AAt?$AA?5?$AAt?$AAo?$AA?5?$AAi?$AAn?$AAi?$AAt?$AAi?$AAa?$AAl?$AAi?$AAz?$AAe?$AA?5?$AAt?$AAh?$AA@ 81f00fa8     LIBCMT:crt0msg.obj
+ 0001:00000c6c       ??_C@_1DK@GDLOGJPC@R?$AA6?$AA0?$AA3?$AA0?$AA?6?$AA?9?$AA?5?$AAC?$AAR?$AAT?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAi?$AAn?$AAi?$AAt?$AAi?$AAa?$AAl?$AAi?$AAz?$AAe?$AAd?$AA?6?$AA?$AA?$AA@ 81f0106c     LIBCMT:crt0msg.obj
+ 0001:00000ca8       ??_C@_1EG@LFPDCACL@R?$AA6?$AA0?$AA2?$AA8?$AA?6?$AA?9?$AA?5?$AAu?$AAn?$AAa?$AAb?$AAl?$AAe?$AA?5?$AAt?$AAo?$AA?5?$AAi?$AAn?$AAi?$AAt?$AAi?$AAa?$AAl?$AAi?$AAz?$AAe?$AA?5?$AAh?$AAe?$AAa?$AA@ 81f010a8     LIBCMT:crt0msg.obj
+ 0001:00000cf0       ??_C@_1GG@BMHOLPDG@R?$AA6?$AA0?$AA2?$AA7?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAl?$AAo?$AAw?$AA@ 81f010f0     LIBCMT:crt0msg.obj
+ 0001:00000d58       ??_C@_1GG@MIECAEPJ@R?$AA6?$AA0?$AA2?$AA6?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAs?$AAt?$AAd?$AA@ 81f01158     LIBCMT:crt0msg.obj
+ 0001:00000dc0       ??_C@_1EI@OIBLDKNE@R?$AA6?$AA0?$AA2?$AA5?$AA?6?$AA?9?$AA?5?$AAp?$AAu?$AAr?$AAe?$AA?5?$AAv?$AAi?$AAr?$AAt?$AAu?$AAa?$AAl?$AA?5?$AAf?$AAu?$AAn?$AAc?$AAt?$AAi?$AAo?$AAn?$AA?5?$AAc?$AAa?$AA@ 81f011c0     LIBCMT:crt0msg.obj
+ 0001:00000e08       ??_C@_1GG@PJAKBNEL@R?$AA6?$AA0?$AA2?$AA4?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AA_?$AAo?$AAn?$AA@ 81f01208     LIBCMT:crt0msg.obj
+ 0001:00000e70       ??_C@_1EO@NIHAHJAE@R?$AA6?$AA0?$AA1?$AA9?$AA?6?$AA?9?$AA?5?$AAu?$AAn?$AAa?$AAb?$AAl?$AAe?$AA?5?$AAt?$AAo?$AA?5?$AAo?$AAp?$AAe?$AAn?$AA?5?$AAc?$AAo?$AAn?$AAs?$AAo?$AAl?$AAe?$AA?5?$AAd?$AA@ 81f01270     LIBCMT:crt0msg.obj
+ 0001:00000ec0       ??_C@_1DO@OHKBBOJI@R?$AA6?$AA0?$AA1?$AA8?$AA?6?$AA?9?$AA?5?$AAu?$AAn?$AAe?$AAx?$AAp?$AAe?$AAc?$AAt?$AAe?$AAd?$AA?5?$AAh?$AAe?$AAa?$AAp?$AA?5?$AAe?$AAr?$AAr?$AAo?$AAr?$AA?6?$AA?$AA?$AA@ 81f012c0     LIBCMT:crt0msg.obj
+ 0001:00000f00       ??_C@_1FG@INJHNCDE@R?$AA6?$AA0?$AA1?$AA7?$AA?6?$AA?9?$AA?5?$AAu?$AAn?$AAe?$AAx?$AAp?$AAe?$AAc?$AAt?$AAe?$AAd?$AA?5?$AAm?$AAu?$AAl?$AAt?$AAi?$AAt?$AAh?$AAr?$AAe?$AAa?$AAd?$AA?5?$AAl?$AA@ 81f01300     LIBCMT:crt0msg.obj
+ 0001:00000f58       ??_C@_1FE@EEHOOJHA@R?$AA6?$AA0?$AA1?$AA6?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAt?$AAh?$AAr?$AA@ 81f01358     LIBCMT:crt0msg.obj
+ 0001:00000fb0       ??_C@_1EC@MGOJAGLF@R?$AA6?$AA0?$AA1?$AA0?$AA?6?$AA?9?$AA?5?$AAa?$AAb?$AAo?$AAr?$AAt?$AA?$CI?$AA?$CJ?$AA?5?$AAh?$AAa?$AAs?$AA?5?$AAb?$AAe?$AAe?$AAn?$AA?5?$AAc?$AAa?$AAl?$AAl?$AAe?$AAd?$AA?6?$AA@ 81f013b0     LIBCMT:crt0msg.obj
+ 0001:00000ff8       ??_C@_1FE@OAJFFDLH@R?$AA6?$AA0?$AA0?$AA9?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAe?$AAn?$AAv?$AA@ 81f013f8     LIBCMT:crt0msg.obj
+ 0001:00001050       ??_C@_1FA@NMGGNBHP@R?$AA6?$AA0?$AA0?$AA8?$AA?6?$AA?9?$AA?5?$AAn?$AAo?$AAt?$AA?5?$AAe?$AAn?$AAo?$AAu?$AAg?$AAh?$AA?5?$AAs?$AAp?$AAa?$AAc?$AAe?$AA?5?$AAf?$AAo?$AAr?$AA?5?$AAa?$AAr?$AAg?$AA@ 81f01450     LIBCMT:crt0msg.obj
+ 0001:000010a0       ??_C@_1FG@IJBBHJDM@R?$AA6?$AA0?$AA0?$AA2?$AA?6?$AA?9?$AA?5?$AAf?$AAl?$AAo?$AAa?$AAt?$AAi?$AAn?$AAg?$AA?5?$AAp?$AAo?$AAi?$AAn?$AAt?$AA?5?$AAs?$AAu?$AAp?$AAp?$AAo?$AAr?$AAt?$AA?5?$AAn?$AA@ 81f014a0     LIBCMT:crt0msg.obj
+ 0001:000011a8       __newctype                 81f015a8     LIBCMT:ctype.obj
+ 0001:000014a8       _wctype                    81f018a8     LIBCMT:ctype.obj
+ 0001:000016b0       __newclmap                 81f01ab0     LIBCMT:ctype.obj
+ 0001:00001830       __newcumap                 81f01c30     LIBCMT:ctype.obj
+ 0001:000019b0       ??_C@_01HIHLOKLC@1?$AA@    81f01db0     main.obj
+ 0001:000019b2       ??_C@_00CNPNBAHC@?$AA@     81f01db2     main.obj
+ 0001:000019b4       ??_C@_03HLLJOCDO@1?40?$AA@ 81f01db4     main.obj
+ 0001:000019b8       ??_C@_0BC@BCNPELP@Controle?5para?5360?$AA@ 81f01db8     main.obj
+ 0001:000019cc       ??_C@_0M@MCMLPNBH@Controle360?$AA@ 81f01dcc     main.obj
+ 0001:000019d8       ??_C@_08GFLJGAPM@Ponte360?$AA@ 81f01dd8     main.obj
+ 0001:00001a38       ??_C@_0BD@ICCNLPNB@P360?3?2ponte360?4log?$AA@ 81f01e38     main.obj
+ 0001:00001a4c       ??_C@_0BA@PFJHOJBH@?2System?$DP?$DP?2P360?3?$AA@ 81f01e4c     main.obj
+ 0001:00001a5c       ??_C@_0BN@HJEIBBJL@?2Device?2Harddisk0?2Partition1?$AA@ 81f01e5c     main.obj
+ 0001:00001a7c       ??_C@_0BM@BGFIAHIE@P360?3?2ponte360_anterior?4log?$AA@ 81f01e7c     main.obj
+ 0001:00001a98       ??_C@_0M@IOCHDNCM@carregado?$AN?6?$AA@ 81f01e98     main.obj
+ 0001:00001aa4       ??_C@_0DI@IHNINGFH@aparelho?5?$CF04X?3?$CF04X?5interface?5?$CFu?5@ 81f01ea4     main.obj
+ 0001:00001adc       ??_C@_0BN@GFKBFGFF@celular?5?$CFu?5aoa?5status?5?$CF08X?$AN?6?$AA@ 81f01edc     main.obj
+ 0001:00001afc       ??_C@_02MFDMBIJM@ok?$AA@   81f01efc     main.obj
+ 0001:00001b00       ??_C@_08HOFNJKOL@falharam?$AA@ 81f01f00     main.obj
+ 0001:00001b0c       ??_C@_0P@POAGHPKC@endpoints?5?$CFs?$AN?6?$AA@ 81f01f0c     main.obj
+ 0001:00001b1c       ??_C@_0BL@FEKKOPPE@endpoint?5?$CF02X?5tamanho?5?$CFu?$AN?6?$AA@ 81f01f1c     main.obj
+ 0001:00001b38       ??_C@_0CA@PJIPJKKO@celular?5?$CFu?5leitura?5parou?5?$CF08X?$AN?6?$AA@ 81f01f38     main.obj
+ 0001:00001b58       ??_C@_0DE@PBHHOHDJ@celular?5?$CFu?5vibracao?5pedida?5?$CF04X?5@ 81f01f58     main.obj
+ 0001:00001b8c       ??_C@_0BG@DJLINNGE@celular?5?$CFu?5removido?$AN?6?$AA@ 81f01f8c     main.obj
+ 0001:00001ba8       ??_C@_1FI@DIBDGMMD@P?$AAo?$AAn?$AAt?$AAe?$AA3?$AA6?$AA0?$AA?3?$AA?5?$AAc?$AAe?$AAl?$AAu?$AAl?$AAa?$AAr?$AA?5?$AA?$CF?$AAd?$AA?5?$AAc?$AAo?$AAn?$AAe?$AAc?$AAt?$AAa?$AAd?$AAo?$AA?5?$AA?$CI?$AA@ 81f01fa8     main.obj
+ 0001:00001c00       ??_C@_0N@FGDKACMC@xboxkrnl?4exe?$AA@ 81f02000     main.obj
+ 0001:00001c10       ??_C@_07FEDBCEF@xam?4xex?$AA@ 81f02010     main.obj
+ 0003:00000000       ?WriteFarBranchEx@Detour@@SAKPAXPBX_N2IEE@Z 81f10000 f i main.obj
+ 0003:000000d0       ?RelocateBranch@Detour@@SAKPAIPBI@Z 81f100d0 f i main.obj
+ 0003:000001b8       ?Install@Detour@@QAA_NXZ   81f101b8 f i main.obj
+ 0003:000002b0       ?SendControlRequest@@YAXPAUdeviceHandle@@PAUUsbControlTrb@@EEGGGPAXK@Z 81f102b0 f   main.obj
+ 0003:000016b0       DllMain                    81f116b0 f   main.obj
+ 0003:00001a98       ??$sprintf_s@$0FA@@@YAHAAY0FA@DPBDZZ 81f11a98 f i main.obj
+ 0003:00001af0       ??$swprintf_s@$0EA@@@YAHAAY0EA@_WPB_WZZ 81f11af0 f i main.obj
+ 0003:00001b50       XapiThreadStartup          81f11b50 f   xapilib:xapithreadstartup.obj
+ 0003:00001bd0       MoveFileA                  81f11bd0 f   xapilib:filemisc.obj
+ 0003:00001ca0       XSetThreadProcessor        81f11ca0 f   xapilib:xthread.obj
+ 0003:00001d50       UnhandledExceptionFilter   81f11d50 f   xapilib:xthread.obj
+ 0003:00001de0       XapiCallThreadNotifyRoutines 81f11de0 f   xapilib:xregisterthreadnotifyroutine.obj
+ 0003:00001e48       XRegisterThreadNotifyRoutine 81f11e48 f   xapilib:xregisterthreadnotifyroutine.obj
+ 0003:00001eb8       XapiSetLastNTError         81f11eb8 f   xapilib:xerror.obj
+ 0003:00001ec0       RtlSetLastError            81f11ec0 f   xapilib:rtlerror.obj
+ 0003:00001ed8       RtlSetLastNTError          81f11ed8 f   xapilib:rtlerror.obj
+ 0003:00001f10       SetLastError               81f11f10 f   xapilib:setlasterror.obj
+ 0003:00001f18       _vswprintf_helper          81f11f18 f   LIBCMT:vswprnc.obj
+ 0003:00002088       _vswprintf_s_l             81f12088 f   LIBCMT:vswprnc.obj
+ 0003:00002120       vswprintf_s                81f12120 f   LIBCMT:vswprnc.obj
+ 0003:00002130       __onexitinit               81f12130 f   LIBCMT:onexit.obj
+ 0003:00002190       _onexit                    81f12190 f   LIBCMT:onexit.obj
+ 0003:00002298       atexit                     81f12298 f   LIBCMT:onexit.obj
+ 0003:000022c0       _vsnprintf_helper          81f122c0 f   LIBCMT:vsnprnc.obj
+ 0003:000023e0       _vsprintf_s_l              81f123e0 f   LIBCMT:vsnprnc.obj
+ 0003:00002478       vsprintf_s                 81f12478 f   LIBCMT:vsnprnc.obj
+ 0003:00002490       _CRT_INIT                  81f12490 f   LIBCMT:dllcrt0.obj
+ 0003:00002788       _DllMainCRTStartup         81f12788 f   LIBCMT:dllcrt0.obj
+ 0003:00002790       __savegprlr_14             81f12790 f   LIBCMT:crtgpr.obj
+ 0003:00002790       __savegprlr                81f12790 f   LIBCMT:crtgpr.obj
+ 0003:00002794       __savegprlr_15             81f12794     LIBCMT:crtgpr.obj
+ 0003:00002798       __savegprlr_16             81f12798     LIBCMT:crtgpr.obj
+ 0003:0000279c       __savegprlr_17             81f1279c     LIBCMT:crtgpr.obj
+ 0003:000027a0       __savegprlr_18             81f127a0     LIBCMT:crtgpr.obj
+ 0003:000027a4       __savegprlr_19             81f127a4 f   LIBCMT:crtgpr.obj
+ 0003:000027a8       __savegprlr_20             81f127a8 f   LIBCMT:crtgpr.obj
+ 0003:000027ac       __savegprlr_21             81f127ac f   LIBCMT:crtgpr.obj
+ 0003:000027b0       __savegprlr_22             81f127b0 f   LIBCMT:crtgpr.obj
+ 0003:000027b4       __savegprlr_23             81f127b4 f   LIBCMT:crtgpr.obj
+ 0003:000027b8       __savegprlr_24             81f127b8 f   LIBCMT:crtgpr.obj
+ 0003:000027bc       __savegprlr_25             81f127bc f   LIBCMT:crtgpr.obj
+ 0003:000027c0       __savegprlr_26             81f127c0 f   LIBCMT:crtgpr.obj
+ 0003:000027c4       __savegprlr_27             81f127c4 f   LIBCMT:crtgpr.obj
+ 0003:000027c8       __savegprlr_28             81f127c8 f   LIBCMT:crtgpr.obj
+ 0003:000027cc       __savegprlr_29             81f127cc f   LIBCMT:crtgpr.obj
+ 0003:000027d0       __savegprlr_30             81f127d0     LIBCMT:crtgpr.obj
+ 0003:000027d4       __savegprlr_31             81f127d4     LIBCMT:crtgpr.obj
+ 0003:000027e0       __restgprlr_14             81f127e0 f   LIBCMT:crtgpr.obj
+ 0003:000027e0       __restgprlr                81f127e0 f   LIBCMT:crtgpr.obj
+ 0003:000027e4       __restgprlr_15             81f127e4     LIBCMT:crtgpr.obj
+ 0003:000027e8       __restgprlr_16             81f127e8     LIBCMT:crtgpr.obj
+ 0003:000027ec       __restgprlr_17             81f127ec     LIBCMT:crtgpr.obj
+ 0003:000027f0       __restgprlr_18             81f127f0     LIBCMT:crtgpr.obj
+ 0003:000027f4       __restgprlr_19             81f127f4 f   LIBCMT:crtgpr.obj
+ 0003:000027f8       __restgprlr_20             81f127f8 f   LIBCMT:crtgpr.obj
+ 0003:000027fc       __restgprlr_21             81f127fc f   LIBCMT:crtgpr.obj
+ 0003:00002800       __restgprlr_22             81f12800 f   LIBCMT:crtgpr.obj
+ 0003:00002804       __restgprlr_23             81f12804 f   LIBCMT:crtgpr.obj
+ 0003:00002808       __restgprlr_24             81f12808 f   LIBCMT:crtgpr.obj
+ 0003:0000280c       __restgprlr_25             81f1280c f   LIBCMT:crtgpr.obj
+ 0003:00002810       __restgprlr_26             81f12810 f   LIBCMT:crtgpr.obj
+ 0003:00002814       __restgprlr_27             81f12814 f   LIBCMT:crtgpr.obj
+ 0003:00002818       __restgprlr_28             81f12818 f   LIBCMT:crtgpr.obj
+ 0003:0000281c       __restgprlr_29             81f1281c f   LIBCMT:crtgpr.obj
+ 0003:00002820       __restgprlr_30             81f12820     LIBCMT:crtgpr.obj
+ 0003:00002824       __restgprlr_31             81f12824     LIBCMT:crtgpr.obj
+ 0003:00002834       __C_ExecuteTerminationHandler 81f12834     LIBCMT:crtgpr.obj
+ 0003:00002834       __C_ExecuteExceptionFilter 81f12834     LIBCMT:crtgpr.obj
+ 0003:00002840       _flsbuf                    81f12840 f   LIBCMT:_flsbuf.obj
+ 0003:00002a18       _initp_misc_invarg         81f12a18 f   LIBCMT:invarg.obj
+ 0003:00002a28       _invalid_parameter_noinfo  81f12a28 f   LIBCMT:invarg.obj
+ 0003:00002a60       _get_errno_from_oserr      81f12a60 f   LIBCMT:dosmap.obj
+ 0003:00002ad0       _errno                     81f12ad0 f   LIBCMT:dosmap.obj
+ 0003:00002b08       __doserrno                 81f12b08 f   LIBCMT:dosmap.obj
+ 0003:00002b40       _dosmaperr                 81f12b40 f   LIBCMT:dosmap.obj
+ 0003:00002bb0       memset                     81f12bb0 f   LIBCMT:memsetp.obj
+ 0003:00002c50       _woutput_l                 81f12c50 f   LIBCMT:woutput.obj
+ 0003:000037e8       _woutput_s_l               81f137e8 f   LIBCMT:woutputs.obj
+ 0003:00004260       realloc                    81f14260 f   LIBCMT:realloc.obj
+ 0003:00004350       _msize                     81f14350 f   LIBCMT:msize.obj
+ 0003:000043a8       __crtExitProcess           81f143a8 f   LIBCMT:crt0dat.obj
+ 0003:000043b0       _lockexit                  81f143b0 f   LIBCMT:crt0dat.obj
+ 0003:000043b8       _unlockexit                81f143b8 f   LIBCMT:crt0dat.obj
+ 0003:000043c0       _init_pointers             81f143c0 f   LIBCMT:crt0dat.obj
+ 0003:00004400       _initterm                  81f14400 f   LIBCMT:crt0dat.obj
+ 0003:00004628       _cexit                     81f14628 f   LIBCMT:crt0dat.obj
+ 0003:00004638       _amsg_exit                 81f14638 f   LIBCMT:crt0dat.obj
+ 0003:00004668       calloc                     81f14668 f   LIBCMT:calloc.obj
+ 0003:000047a0       _output_l                  81f147a0 f   LIBCMT:output.obj
+ 0003:00005368       _output_s_l                81f15368 f   LIBCMT:outputs.obj
+ 0003:00005eb0       _mtterm                    81f15eb0 f   LIBCMT:tidtable.obj
+ 0003:00005ef8       _getptd_noexit             81f15ef8 f   LIBCMT:tidtable.obj
+ 0003:00005fd0       _getptd                    81f15fd0 f   LIBCMT:tidtable.obj
+ 0003:00006010       _freefls                   81f16010 f   LIBCMT:tidtable.obj
+ 0003:000060d0       _freeptd                   81f160d0 f   LIBCMT:tidtable.obj
+ 0003:00006140       _mtinit                    81f16140 f   LIBCMT:tidtable.obj
+ 0003:00006218       _XcptFilter                81f16218 f   LIBCMT:winxfltr.obj
+ 0003:00006400       __CppXcptFilter            81f16400 f   LIBCMT:winxfltr.obj
+ 0003:00006420       _lseeki64_nolock           81f16420 f   LIBCMT:lseeki64.obj
+ 0003:000064f0       _lseeki64                  81f164f0 f   LIBCMT:lseeki64.obj
+ 0003:00006670       _ioinit                    81f16670 f   LIBCMT:ioinit.obj
+ 0003:00006748       _ioterm                    81f16748 f   LIBCMT:ioinit.obj
+ 0003:000067d0       _write_nolock              81f167d0 f   LIBCMT:write.obj
+ 0003:00006a18       _write                     81f16a18 f   LIBCMT:write.obj
+ 0003:00006b98       _getbuf                    81f16b98 f   LIBCMT:_getbuf.obj
+ 0003:00006c20       _isatty                    81f16c20 f   LIBCMT:isatty.obj
+ 0003:00006c28       __iob_func                 81f16c28 f   LIBCMT:_file.obj
+ 0003:00006c38       __initstdio                81f16c38 f   LIBCMT:_file.obj
+ 0003:00006d60       __endstdio                 81f16d60 f   LIBCMT:_file.obj
+ 0003:00006da0       _lock_file                 81f16da0 f   LIBCMT:_file.obj
+ 0003:00006e10       _lock_file2                81f16e10 f   LIBCMT:_file.obj
+ 0003:00006e60       _unlock_file               81f16e60 f   LIBCMT:_file.obj
+ 0003:00006ea0       _unlock_file2              81f16ea0 f   LIBCMT:_file.obj
+ 0003:00006ec8       _fileno                    81f16ec8 f   LIBCMT:fileno.obj
+ 0003:00006f08       _fputwc_nolock             81f16f08 f   LIBCMT:fputwc.obj
+ 0003:00007160       _vsnwprintf_l              81f17160 f   LIBCMT:vsnwprnt.obj
+ 0003:00007288       _vsnwprintf                81f17288 f   LIBCMT:vsnwprnt.obj
+ 0003:00007298       free                       81f17298 f   LIBCMT:free.obj
+ 0003:000072f8       malloc                     81f172f8 f   LIBCMT:malloc.obj
+ 0003:000073c0       _get_printf_count_output   81f173c0 f   LIBCMT:printf.obj
+ 0003:000073e8       _isleadbyte_l              81f173e8 f i LIBCMT:_wctype.obj
+ 0003:00007408       _mbtowc_l                  81f17408 f   LIBCMT:mbtowc.obj
+ 0003:00007450       _initp_heap_handler        81f17450 f   LIBCMT:handler.obj
+ 0003:00007460       _callnewh                  81f17460 f   LIBCMT:handler.obj
+ 0003:000074a8       _mtdeletelocks             81f174a8 f   LIBCMT:mlock.obj
+ 0003:00007518       _unlock                    81f17518 f   LIBCMT:mlock.obj
+ 0003:00007538       __crtInitCritSecAndSpinCount 81f17538 f   LIBCMT:mlock.obj
+ 0003:000075d0       _mtinitlocks               81f175d0 f   LIBCMT:mlock.obj
+ 0003:00007658       _mtinitlocknum             81f17658 f   LIBCMT:mlock.obj
+ 0003:00007798       _lock                      81f17798 f   LIBCMT:mlock.obj
+ 0003:00007800       ?terminate@@YAXXZ          81f17800 f   LIBCMT:hooks.obj
+ 0003:00007858       _initp_eh_hooks            81f17858 f   LIBCMT:hooks.obj
+ 0003:00007870       _initp_misc_purevirt       81f17870 f   LIBCMT:inithelp.obj
+ 0003:00007880       _GET_RTERRMSG              81f17880 f   LIBCMT:crt0msg.obj
+ 0003:000078c8       _NMSG_WRITE                81f178c8 f   LIBCMT:crt0msg.obj
+ 0003:000078f8       _FF_MSGBANNER              81f178f8 f   LIBCMT:crt0msg.obj
+ 0003:00007940       _calloc_impl               81f17940 f   LIBCMT:calloc_impl.obj
+ 0003:00007a08       _vsnprintf_l               81f17a08 f   LIBCMT:vsnprint.obj
+ 0003:00007af0       _vsnprintf                 81f17af0 f   LIBCMT:vsnprint.obj
+ 0003:00007b00       _wctomb_s_l                81f17b00 f   LIBCMT:wctomb.obj
+ 0003:00007bf8       wctomb_s                   81f17bf8 f   LIBCMT:wctomb.obj
+ 0003:00007c00       _mtxthreadnotification     81f17c00 f   LIBCMT:thread.obj
+ 0003:00007c10       _free_osfhnd               81f17c10 f   LIBCMT:osfinfo.obj
+ 0003:00007ca8       _get_osfhandle             81f17ca8 f   LIBCMT:osfinfo.obj
+ 0003:00007d68       __lock_fhandle             81f17d68 f   LIBCMT:osfinfo.obj
+ 0003:00007e68       _unlock_fhandle            81f17e68 f   LIBCMT:osfinfo.obj
+ 0003:00007e98       _fcloseall                 81f17e98 f   LIBCMT:closeall.obj
+ 0003:00007f80       _flush                     81f17f80 f   LIBCMT:fflush.obj
+ 0003:00008018       _fflush_nolock             81f18018 f   LIBCMT:fflush.obj
+ 0003:00008270       _flushall                  81f18270 f   LIBCMT:fflush.obj
+ 0003:00008278       __initmbctable             81f18278 f   LIBCMT:mbctype.obj
+ 0003:000082a8       _flswbuf                   81f182a8 f   LIBCMT:_flswbuf.obj
+ 0003:00008490       _fptrap                    81f18490 f   LIBCMT:crt0fp.obj
+ 0003:00008498       _fclose_nolock             81f18498 f   LIBCMT:fclose.obj
+ 0003:00008540       fclose                     81f18540 f   LIBCMT:fclose.obj
+ 0003:00008648       _commit                    81f18648 f   LIBCMT:commit.obj
+ 0003:000087b8       _close_nolock              81f187b8 f   LIBCMT:close.obj
+ 0003:000088a0       _close                     81f188a0 f   LIBCMT:close.obj
+ 0003:00008a00       _freebuf                   81f18a00 f   LIBCMT:_freebuf.obj
+ 0003:00008a68       _cinit                     81f18a68 f   xapilib:xapi0dat.obj
+ 0003:00008b48       _rtinit                    81f18b48 f   xapilib:xapi0dat.obj
+ 0003:00008bc0       XapiTermHeap               81f18bc0 f   xapilib:xapitermheap.obj
+ 0003:00008c20       XapiInitHeap               81f18c20 f   xapilib:xapiinit.obj
+ 0003:00008cf8       RtlpCreateUnCommittedRange 81f18cf8 f   xapilib:rtlheap.obj
+ 0003:00008ed0       RtlpInsertUnCommittedPages 81f18ed0 f   xapilib:rtlheap.obj
+ 0003:00008ff0       RtlpFindAndCommitPages     81f18ff0 f   xapilib:rtlheap.obj
+ 0003:00009280       RtlpDestroyHeapSegment     81f19280 f   xapilib:rtlheap.obj
+ 0003:000092d8       RtlpCoalesceFreeBlocks     81f192d8 f   xapilib:rtlheap.obj
+ 0003:000096e0       RtlpInsertFreeBlock        81f196e0 f   xapilib:rtlheap.obj
+ 0003:00009818       RtlDestroyHeap             81f19818 f   xapilib:rtlheap.obj
+ 0003:00009930       RtlpGrowBlockInPlace       81f19930 f   xapilib:rtlheap.obj
+ 0003:00009eb0       RtlSizeHeap                81f19eb0 f   xapilib:rtlheap.obj
+ 0003:00009f58       RtlpInitializeHeapSegment  81f19f58 f   xapilib:rtlheap.obj
+ 0003:0000a0c0       RtlpExtendHeap             81f1a0c0 f   xapilib:rtlheap.obj
+ 0003:0000a300       RtlpDeCommitFreeBlock      81f1a300 f   xapilib:rtlheap.obj
+ 0003:0000a668       RtlCreateHeap              81f1a668 f   xapilib:rtlheap.obj
+ 0003:0000ac38       RtlAllocateHeap            81f1ac38 f   xapilib:rtlheap.obj
+ 0003:0000b530       RtlFreeHeap                81f1b530 f   xapilib:rtlheap.obj
+ 0003:0000b828       RtlReAllocateHeap          81f1b828 f   xapilib:rtlheap.obj
+ 0003:0000c108       XapiInitDebugHeap          81f1c108 f   xapilib:xapidebugheap.obj
+ 0003:0000c1b0       memmove                    81f1c1b0 f   LIBCMT:memmovep.obj
+ 0003:0000c270       memcpy                     81f1c270 f   LIBCMT:memcpyp.obj
+ 0003:0000c6f8       _blkmov                    81f1c6f8 f   LIBCMT:memcpyp.obj
+ 0003:0000c7a0       ?TrampolineBuffer@Detour@@0PAEA 81f1c7a0     Detours.obj
+ 0003:0000d9dc       CreateFileA                81f1d9dc f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000d9ec       SetFilePointer             81f1d9ec f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000d9fc       GetTickCount               81f1d9fc f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da0c       WriteFile                  81f1da0c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da1c       XNotifyQueueUI             81f1da1c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da2c       Sleep                      81f1da2c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da3c       GetModuleHandleA           81f1da3c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da4c       CloseHandle                81f1da4c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da5c       ResumeThread               81f1da5c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da6c       DeleteFileA                81f1da6c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000da7c       ExCreateThread             81f1da7c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000da8c       RtlInitAnsiString          81f1da8c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000da9c       ObCreateSymbolicLink       81f1da9c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000daac       XexGetProcedureAddress     81f1daac f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dabc       ExTerminateThread          81f1dabc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dacc       __C_specific_handler       81f1dacc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dadc       NtClose                    81f1dadc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000daec       NtSetInformationFile       81f1daec f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dafc       NtOpenFile                 81f1dafc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db0c       ObDereferenceObject        81f1db0c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db1c       ObReferenceObjectByHandle  81f1db1c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db2c       KeSetAffinityThread        81f1db2c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db3c       RtlLeaveCriticalSection    81f1db3c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db4c       RtlEnterCriticalSection    81f1db4c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db5c       NtCreateFile               81f1db5c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db6c       KeGetCurrentProcessType    81f1db6c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db7c       RtlNtStatusToDosError      81f1db7c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db8c       NtQueryFullAttributesFile  81f1db8c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000db9c       NtQueryInformationFile     81f1db9c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dbac       NtQueryVolumeInformationFile 81f1dbac f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dbbc       NtQueryDirectoryFile       81f1dbbc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dbcc       NtReadFileScatter          81f1dbcc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dbdc       NtReadFile                 81f1dbdc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dbec       NtDuplicateObject          81f1dbec f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dbfc       XamInputSendXenonButtonPress 81f1dbfc f   xav:xam.xex@21256.0+1861.0
+ 0003:0000dc0c       OutputDebugStringW         81f1dc0c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000dc1c       GetLastError               81f1dc1c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000dc2c       GetProcessHeap             81f1dc2c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000dc3c       OutputDebugStringA         81f1dc3c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000dc4c       GetCurrentThreadId         81f1dc4c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000dc5c       FlushFileBuffers           81f1dc5c f   xkelib:xam.xex@21256.0+1861.0
+ 0003:0000dc6c       KeBugCheck                 81f1dc6c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dc7c       TlsGetValue                81f1dc7c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dc8c       TlsSetValue                81f1dc8c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dc9c       TlsFree                    81f1dc9c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dcac       TlsAlloc                   81f1dcac f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dcbc       RtlInitializeCriticalSectionAndSpinCount 81f1dcbc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dccc       RtlImageXexHeaderField     81f1dccc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dcdc       NtAllocateVirtualMemory    81f1dcdc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dcec       KeBugCheckEx               81f1dcec f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dcfc       NtFreeVirtualMemory        81f1dcfc f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dd0c       RtlCompareMemoryUlong      81f1dd0c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dd1c       RtlInitializeCriticalSection 81f1dd1c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dd2c       NtQueryVirtualMemory       81f1dd2c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0003:0000dd3c       RtlRaiseException          81f1dd3c f   xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0004:00000000       __xri_a                    81f20000     xapilib:xapi0dat.obj
+ 0004:00000008       __pioinit                  81f20008     LIBCMT:ioinit.obj
+ 0004:0000000c       __xri_z                    81f2000c     xapilib:xapi0dat.obj
+ 0004:00000010       __xc_a                     81f20010     xapilib:xapi0dat.obj
+ 0004:0000002c       __xc_z                     81f2002c     xapilib:xapi0dat.obj
+ 0004:00000030       __xi_a                     81f20030     xapilib:xapi0dat.obj
+ 0004:0000003c       __xi_z                     81f2003c     xapilib:xapi0dat.obj
+ 0004:00000040       __xp_a                     81f20040     LIBCMT:crt0init.obj
+ 0004:00000048       __xp_z                     81f20048     LIBCMT:crt0init.obj
+ 0004:0000004c       __xt_a                     81f2004c     LIBCMT:crt0init.obj
+ 0004:00000050       __xt_z                     81f20050     LIBCMT:crt0init.obj
+ 0004:00000060       XapiProcessLock            81f20060     xapilib:xregisterthreadnotifyroutine.obj
+ 0004:0000007c       XapiThreadNotifyRoutineList 81f2007c     xapilib:xregisterthreadnotifyroutine.obj
+ 0004:00000084       _defaultFileIoHooks        81f20084     xapilib:fileiohooks.obj
+ 0004:000000b4       _fileIoHooks               81f200b4     xapilib:fileiohooks.obj
+ 0004:00000230       __flsindex                 81f20230     LIBCMT:tidtable.obj
+ 0004:00000234       __tlsindex                 81f20234     LIBCMT:tidtable.obj
+ 0004:00000238       _pioterm                   81f20238     LIBCMT:ioinit.obj
+ 0004:00000240       __badioinfo                81f20240     LIBCMT:ioinit.obj
+ 0004:00000288       _iob                       81f20288     LIBCMT:_file.obj
+ 0004:00000508       __clocalestr               81f20508     LIBCMT:nlsdata2.obj
+ 0004:00000510       __lc_time_c                81f20510     LIBCMT:nlsdata2.obj
+ 0004:00000678       __initiallocinfo           81f20678     LIBCMT:nlsdata2.obj
+ 0004:00000750       __initiallocalestructinfo  81f20750     LIBCMT:nlsdata2.obj
+ 0004:00000758       _cfltcvt_tab               81f20758     LIBCMT:cmiscdat.obj
+ 0004:000008a0       _mbctype                   81f208a0     LIBCMT:mbctype.obj
+ 0004:000009a8       _mbcasemap                 81f209a8     LIBCMT:mbctype.obj
+ 0004:00000aa8       __ptmbcinfo                81f20aa8     LIBCMT:mbctype.obj
+ 0004:00000aac       _pctype                    81f20aac     LIBCMT:ctype.obj
+ 0004:00000ab0       _pwctype                   81f20ab0     LIBCMT:ctype.obj
+ 0004:00000ab8       __lconv_static_decimal     81f20ab8     LIBCMT:lconv.obj
+ 0004:00000abc       __lconv_static_W_decimal   81f20abc     LIBCMT:lconv.obj
+ 0004:00000ac0       __lconv_c                  81f20ac0     LIBCMT:lconv.obj
+ 0004:00000b10       __lconv                    81f20b10     LIBCMT:lconv.obj
+ 0004:00000b14       __security_cookie          81f20b14     LIBCMT:gs_cookie.obj
+ 0004:00000b18       MmHeapSegmentReserve       81f20b18     xapilib:rtlheap.obj
+ 0004:00000b1c       MmHeapSegmentCommit        81f20b1c     xapilib:rtlheap.obj
+ 0004:00000b20       MmHeapDeCommitTotalFreeThreshold 81f20b20     xapilib:rtlheap.obj
+ 0004:00000b24       MmHeapDeCommitFreeBlockThreshold 81f20b24     xapilib:rtlheap.obj
+ 0004:00000b64       __pInvalidArgHandler       81f20b64     LIBCMT:invarg.obj
+ 0004:00000b68       _umaskval                  81f20b68     LIBCMT:crt0dat.obj
+ 0004:00000b6c       _exitflag                  81f20b6c     LIBCMT:crt0dat.obj
+ 0004:00000b70       _C_Termination_Done        81f20b70     LIBCMT:crt0dat.obj
+ 0004:00000b74       _C_Exit_Done               81f20b74     LIBCMT:crt0dat.obj
+ 0004:00000b84       _cflush                    81f20b84     LIBCMT:_file.obj
+ 0004:00000b8c       ?_pnhHeap@@3P6AHI@ZA       81f20b8c     LIBCMT:handler.obj
+ 0004:00000b90       _newmode                   81f20b90     LIBCMT:_newmode.obj
+ 0004:00000d20       ?__pInconsistency@@3P6AXXZA 81f20d20     LIBCMT:hooks.obj
+ 0004:00000d24       __pPurecall                81f20d24     LIBCMT:inithelp.obj
+ 0004:00000d28       __mbulinfo                 81f20d28     LIBCMT:mbctype.obj
+ 0004:00000d34       __initialmbcinfo           81f20d34     LIBCMT:mbctype.obj
+ 0004:00000d38       __mbcodepage               81f20d38     LIBCMT:mbctype.obj
+ 0004:00000d3c       __ismbcodepage             81f20d3c     LIBCMT:mbctype.obj
+ 0004:00000d40       __mblcid                   81f20d40     LIBCMT:mbctype.obj
+ 0004:00000d44       __lconv_static_null        81f20d44     LIBCMT:lconv.obj
+ 0004:00000d48       __lconv_static_W_null      81f20d48     LIBCMT:lconv.obj
+ 0004:00000d4c       _stdbuf                    81f20d4c     LIBCMT:_sftbuf.obj
+ 0004:00001dac       ?TrampolineSize@Detour@@0KA 81f21dac     Detours.obj
+ 0004:00001f50       XapiDebugHeap              81f21f50     <common>
+ 0004:00001f54       XapiProcessHeap            81f21f54     <common>
+ 0004:00001f58       NtGlobalFlag               81f21f58     <common>
+ 0004:00001f5c       __@@_PchSym_@00@UcvmlmUcwphvkBDUxlivOlyqOuivUkirezgvUcwpUcgoUczkrUorycUlyqUcylcUczkrkxsOlyq@xapilib 81f21f5c     <common>
+ 0004:00001f60       __@@_PchSym_@00@UcvmlmUcwphvkBDUxlivOlyqOuivUkirezgvUuozhsUxlivoryhUcigoUczkrRezmroozUlyqUcylcUcigokxsOlyq@xrtlForXapiVanilla 81f21f60     <common>
+ 0004:00001f64       XapiCurrentTopLevelFilter  81f21f64     <common>
+ 0004:00001f68       __piob                     81f21f68     <common>
+ 0004:00001f6c       _nstream                   81f21f6c     <common>
+ 0004:00001f70       _nhandle                   81f21f70     <common>
+ 0004:00001f80       __pioinfo                  81f21f80     <common>
+ 0004:00002080       __onexitend                81f22080     <common>
+ 0004:00002084       __onexitbegin              81f22084     <common>
+ 0004:00002088       __mbctype_initialized      81f22088     <common>
+ 0004:0000208c       _FPinit                    81f2208c     <common>
+ 0005:00000000       __IMPORT_DESCRIPTOR_xam.xex@21256.0+1861 81f30000     xkelib:xam.xex@21256.0+1861.0
+ 0005:00000014       __IMPORT_DESCRIPTOR_xboxkrnl.exe@21256.0+1861 81f30014     xboxkrnl:xboxkrnl.exe@21256.0+1861.0
+ 0005:00000028       __NULL_IMPORT_DESCRIPTOR   81f30028     xkelib:xam.xex@21256.0+1861.0
+ 0006:00000000       XapiBuildNumber            81f40000     xapilib:xapipch.obj
+ 0006:00000010       XboxKrnlBuildNumber        81f40010     xboxkrnl:bldnum.obj
+ 0006:00000020       __CrtBuildNumber           81f40020     LIBCMT:vswprnc.obj
+ 0006:00000040       __C2_11886                 81f40040      CIL library: CIL module
+ 0006:00000050       __C1_11886                 81f40050     main.obj
+
+ entry point at        0003:00002788
+
+ Static symbols
+
+ 0003:00000330       ?ler@@YAXH@Z               81f10330 f    CIL library: CIL module
+ 0003:000003a0       ?recebeu_@@YAXHH@Z         81f103a0 f    CIL library: CIL module
+ 0003:00000628       ?controle@@YAXHEEGGPAX@Z   81f10628 f    CIL library: CIL module
+ 0003:000006d8       ?abrir@@YA_NHHPAUUsbTrb@@@Z 81f106d8 f    CIL library: CIL module
+ 0003:000007e8       ?avancar_@@YAXHH@Z         81f107e8 f    CIL library: CIL module
+ 0003:00000a80       ?ehCelular@@YA_NGGE@Z      81f10a80 f    CIL library: CIL module
+ 0003:00000af0       ?AddHook@@YAHPAUdeviceHandle@@@Z 81f10af0 f    CIL library: CIL module
+ 0003:00000d40       ?RemHook@@YAHPAUdeviceHandle@@@Z 81f10d40 f    CIL library: CIL module
+ 0003:00000e48       ?LookHook@@YAPAXPAE0@Z     81f10e48 f    CIL library: CIL module
+ 0003:00000f88       ?dono@@YAHK@Z              81f10f88 f    CIL library: CIL module
+ 0003:00000fe8       ?SetHook@@YAKKKPAU_XINPUT_VIBRATION@@EEE@Z 81f10fe8 f    CIL library: CIL module
+ 0003:000010f0       ?CapsHook@@YAKKKKPAU_XINPUT_CAPABILITIESEX@@@Z 81f110f0 f    CIL library: CIL module
+ 0003:000011a0       ?ReadHook@@YAJKPAKPAU_XINPUT_GAMEPAD@@PAH@Z 81f111a0 f    CIL library: CIL module
+ 0003:000012d8       ?Registrar@@YAXPBD@Z       81f112d8 f    CIL library: CIL module
+ 0003:00001388       ?Avisos@@YAKPAX@Z          81f11388 f    CIL library: CIL module
+ 0003:000019d8       ??$RX@$0A@@@YAHKH@Z        81f119d8 f    CIL library: CIL module
+ 0003:00001a00       ??$RX@$00@@YAHKH@Z         81f11a00 f    CIL library: CIL module
+ 0003:00001a28       ??$AV@$0A@@@YAHKH@Z        81f11a28 f    CIL library: CIL module
+ 0003:00001a60       ??$AV@$00@@YAHKH@Z         81f11a60 f    CIL library: CIL module
+ 0003:00002630       __DllMainCRTStartup        81f12630 f   LIBCMT:dllcrt0.obj
+ 0003:00002834       $$$00003                   81f12834 f   LIBCMT:crtgpr.obj
+ 0003:000036b0       write_char                 81f136b0 f   LIBCMT:woutputs.obj
+ 0003:000036b0       write_char                 81f136b0 f   LIBCMT:woutputs.obj
+ 0003:00003718       write_string               81f13718 f   LIBCMT:woutputs.obj
+ 0003:00003718       write_string               81f13718 f   LIBCMT:woutputs.obj
+ 0003:00004460       doexit                     81f14460 f   LIBCMT:crt0dat.obj
+ 0003:000046d0       write_string               81f146d0 f   LIBCMT:output.obj
+ 0003:000046d0       write_string               81f146d0 f   LIBCMT:output.obj
+ 0003:000052d0       write_char                 81f152d0 f   LIBCMT:outputs.obj
+ 0003:000052d0       write_char                 81f152d0 f   LIBCMT:outputs.obj
+ 0003:00008098       flsall                     81f18098 f   LIBCMT:fflush.obj
+ 0003:0000d740       ??__EDAdd@@YAXXZ           81f1d740 f    CIL library: CIL module
+ 0003:0000d750       ??__EDRem@@YAXXZ           81f1d750 f    CIL library: CIL module
+ 0003:0000d760       ??__EDSet@@YAXXZ           81f1d760 f    CIL library: CIL module
+ 0003:0000d770       ??__EDCaps@@YAXXZ          81f1d770 f    CIL library: CIL module
+ 0003:0000d780       ??__EDRead@@YAXXZ          81f1d780 f    CIL library: CIL module
+ 0003:0000d790       ??__EDLook@@YAXXZ          81f1d790 f    CIL library: CIL module
+ 0003:0000d7a0       ??__FDLook@@YAXXZ          81f1d7a0 f    CIL library: CIL module
+ 0003:0000d800       ??__FDRead@@YAXXZ          81f1d800 f    CIL library: CIL module
+ 0003:0000d860       ??__FDCaps@@YAXXZ          81f1d860 f    CIL library: CIL module
+ 0003:0000d8c0       ??__FDSet@@YAXXZ           81f1d8c0 f    CIL library: CIL module
+ 0003:0000d920       ??__FDRem@@YAXXZ           81f1d920 f    CIL library: CIL module
+ 0003:0000d980       ??__FDAdd@@YAXXZ           81f1d980 f    CIL library: CIL module
