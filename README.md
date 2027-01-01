@@ -6,6 +6,7 @@ Usa um celular Android como controle no Xbox 360 RGH, via cabo USB.
 - Instale o APK no celular.
 - Deixe a depuração USB desligada.
 - Ligue o console e só depois conecte o celular.
+- https://youtu.be/tYfV_tJoSM4
 
 ## Limitações
 - Somente kernel 17559.
